@@ -16,6 +16,8 @@ For one elementary system per site, every admissible gate allows exact recovery 
 
 The channel statements use an independently maximally mixed exterior, known gates, local encoding and decoding, and no side channel or preshared entanglement. A period of the homogeneous circuit is two layers.
 
+These quantum circuits erase every local probe, yet still carry exact short-range signals. You need at least five sites to recover a full quantum state; four sites are never enough.
+
 | Question | Where to look in the preprint |
 | --- | --- |
 | How short can a returning pattern be? | Theorem 2.2, p. 4 |
