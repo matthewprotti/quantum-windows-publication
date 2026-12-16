@@ -1,0 +1,4 @@
+25272 pairs, 16038 eligible, 3616 finite tails, 28 marked records
+Q^2 + 0Q + 1I : 8
+Q^2 + 1Q + 2I : 4
+Q^2 + 2Q + 1I : 16

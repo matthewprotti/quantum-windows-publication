@@ -1,0 +1,7 @@
+# Analytical targets fixed before proof development
+
+See Quantum/Defs.lean and Contract.lean for the actual Lean propositions. The declarations in Contract have no proof fields. The final comparison must instantiate each proposition by the named theorem in the built project.
+
+* Over any field K and dimensions b and r, vanishing of L(C^j w) for j < b implies it for all natural j. The intersection of the first b kernels is invariant and an invertible C acts bijectively on it. Zero dimensions are included.
+* For a polynomial N by N matrix H, with rank d over the fraction field of K[X] and d < N, suppose every d by d minor has degree at most B. Obtain nonzero polynomial right and left nullvectors with respective coordinate bounds r,s and r+s at most B. In Lean minorBound uses arbitrary pairs of embeddings and natDegree (zero is assigned 0). For natural upper bounds this is equivalent to bounding every nonzero minor. No rank-deficiency restriction beyond d < N.
+* The physical use concerns b = 2m, m positive, p odd prime, a single homogeneous symplectic two-site gate with four invertible blocks in both layers, finite words on the integer line, span including gaps, displacement in two-site cells and an independently maximally mixed exterior. Local quantum recovery uses a fixed encoder for the persistent claim. No assertion about that physical model is imported as a hypothesis into these algebraic statements.

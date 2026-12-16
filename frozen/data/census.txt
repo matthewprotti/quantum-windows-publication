@@ -1,0 +1,6 @@
+field 3 physical 13824 left triple dimensions 0,1,2 = 10944 2304 576
+field 5 physical 5184000 left triple dimensions 0,1,2 = 4766400 403200 14400
+field 7 physical 189665280 left triple dimensions 0,1,2 = 181875456 7676928 112896
+field 9 fixed-A 3628800 left triple dimensions 0,1,2 = 3538800 89280 720
+field 11 fixed-A 15681600 left triple dimensions 0,1,2 = 15421560 258720 1320
+field 13 fixed-A 52468416 left triple dimensions 0,1,2 = 51845976 620256 2184

@@ -1,0 +1,12 @@
+Quantum Windows, version 1.0
+Finite-width signals and quantum recovery in perfect Clifford circuits
+Recovery lifetimes and periodic gates in perfect Clifford circuits
+
+Copyright 2026 Matthew Protti
+
+Original verification, search and proof software is distributed under
+the Apache License, Version 2.0. See LICENSE_APACHE_2_0.txt.
+The original exposition and mathematical data are licensed under
+Creative Commons Attribution 4.0 International. See LICENSE_CC_BY_4_0.txt.
+See RELEASE_TERMS.md for the allocation of material.
+This notice does not change the Apache License or add further conditions.

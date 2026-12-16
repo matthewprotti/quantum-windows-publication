@@ -1,0 +1,3 @@
+T1 = trace projection. T2^3=T2, tr(T2)=3, tr(T2^2)=9. Spectrum 1:6 -1:3 0:72.
+Three balanced cuts, reflected and adjoint trace controls and both reshuffle variants passed for this gate.
+6-site ring. All 1594323 intertwining entries passed; wrong displacement failed 1062882 entries.

@@ -1,0 +1,1043 @@
+def Quantum.Observability.{u_1} : {K : Type u_1} →
+  [Field.{u_1} K] → {b r : Nat} → Matrix.{0, 0, u_1} (Fin b) (Fin b) K → Matrix.{0, 0, u_1} (Fin r) (Fin b) K → Prop :=
+fun {K} [inst : Field.{u_1} K] {b r} C L =>
+  ∀ (w : Fin b → K),
+    (∀ (j : Nat),
+        @LT.lt.{0} Nat instLTNat j b →
+          @Eq.{u_1 + 1} (Fin r → K)
+            (@Matrix.mulVec.{u_1, 0, 0} (Fin r) (Fin b) K
+              (@NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring.{u_1} K
+                (@NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing.{u_1} K
+                  (@NonUnitalCommRing.toNonUnitalNonAssocCommRing.{u_1} K
+                    (@CommRing.toNonUnitalCommRing.{u_1} K (@Field.toCommRing.{u_1} K inst)))))
+              (Fin.fintype b) L
+              (@Matrix.mulVec.{u_1, 0, 0} (Fin b) (Fin b) K
+                (@NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring.{u_1} K
+                  (@NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing.{u_1} K
+                    (@NonUnitalCommRing.toNonUnitalNonAssocCommRing.{u_1} K
+                      (@CommRing.toNonUnitalCommRing.{u_1} K (@Field.toCommRing.{u_1} K inst)))))
+                (Fin.fintype b)
+                (@HPow.hPow.{u_1, 0, u_1} (Matrix.{0, 0, u_1} (Fin b) (Fin b) K) Nat
+                  (Matrix.{0, 0, u_1} (Fin b) (Fin b) K)
+                  (@instHPow.{u_1, 0} (Matrix.{0, 0, u_1} (Fin b) (Fin b) K) Nat
+                    (@NPow.toPow.{u_1} (Matrix.{0, 0, u_1} (Fin b) (Fin b) K)
+                      (@Monoid.toNPow.{u_1} (Matrix.{0, 0, u_1} (Fin b) (Fin b) K)
+                        (@Semiring.toMonoid.{u_1} (Matrix.{0, 0, u_1} (Fin b) (Fin b) K)
+                          (@Matrix.semiring.{u_1, 0} (Fin b) K
+                            (@DivisionSemiring.toSemiring.{u_1} K
+                              (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+                            (Fin.fintype b) (instDecidableEqFin b))))))
+                  C j)
+                w))
+            (@OfNat.ofNat.{u_1} (Fin r → K) (nat_lit 0)
+              (@Zero.toOfNat0.{u_1} (Fin r → K)
+                (@Pi.instZero.{0, u_1} (Fin r) (fun a => K) fun i =>
+                  @MulZeroClass.toZero.{u_1} K
+                    (@instMulZeroClassOfSemiring.{u_1} K
+                      (@DivisionSemiring.toSemiring.{u_1} K
+                        (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))))) →
+      ∀ (j : Nat),
+        @Eq.{u_1 + 1} (Fin r → K)
+          (@Matrix.mulVec.{u_1, 0, 0} (Fin r) (Fin b) K
+            (@NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring.{u_1} K
+              (@NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing.{u_1} K
+                (@NonUnitalCommRing.toNonUnitalNonAssocCommRing.{u_1} K
+                  (@CommRing.toNonUnitalCommRing.{u_1} K (@Field.toCommRing.{u_1} K inst)))))
+            (Fin.fintype b) L
+            (@Matrix.mulVec.{u_1, 0, 0} (Fin b) (Fin b) K
+              (@NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring.{u_1} K
+                (@NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing.{u_1} K
+                  (@NonUnitalCommRing.toNonUnitalNonAssocCommRing.{u_1} K
+                    (@CommRing.toNonUnitalCommRing.{u_1} K (@Field.toCommRing.{u_1} K inst)))))
+              (Fin.fintype b)
+              (@HPow.hPow.{u_1, 0, u_1} (Matrix.{0, 0, u_1} (Fin b) (Fin b) K) Nat
+                (Matrix.{0, 0, u_1} (Fin b) (Fin b) K)
+                (@instHPow.{u_1, 0} (Matrix.{0, 0, u_1} (Fin b) (Fin b) K) Nat
+                  (@NPow.toPow.{u_1} (Matrix.{0, 0, u_1} (Fin b) (Fin b) K)
+                    (@Monoid.toNPow.{u_1} (Matrix.{0, 0, u_1} (Fin b) (Fin b) K)
+                      (@Semiring.toMonoid.{u_1} (Matrix.{0, 0, u_1} (Fin b) (Fin b) K)
+                        (@Matrix.semiring.{u_1, 0} (Fin b) K
+                          (@DivisionSemiring.toSemiring.{u_1} K
+                            (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+                          (Fin.fintype b) (instDecidableEqFin b))))))
+                C j)
+              w))
+          (@OfNat.ofNat.{u_1} (Fin r → K) (nat_lit 0)
+            (@Zero.toOfNat0.{u_1} (Fin r → K)
+              (@Pi.instZero.{0, u_1} (Fin r) (fun a => K) fun i =>
+                @MulZeroClass.toZero.{u_1} K
+                  (@instMulZeroClassOfSemiring.{u_1} K
+                    (@DivisionSemiring.toSemiring.{u_1} K
+                      (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))))
+def Quantum.Invariance.{u_1} : {K : Type u_1} →
+  [Field.{u_1} K] → {b r : Nat} → Matrix.{0, 0, u_1} (Fin b) (Fin b) K → Matrix.{0, 0, u_1} (Fin r) (Fin b) K → Prop :=
+fun {K} [inst : Field.{u_1} K] {b r} C L =>
+  ∀ (w : Fin b → K),
+    @Membership.mem.{u_1, u_1} (Fin b → K)
+        (@Submodule.{u_1, u_1} K (Fin b → K)
+          (@DivisionSemiring.toSemiring.{u_1} K
+            (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+          (@Pi.addCommMonoid.{0, u_1} (Fin b) (fun a => K) fun i =>
+            @Semiring.toAddCommMonoid.{u_1} K
+              (@DivisionSemiring.toSemiring.{u_1} K
+                (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+          (@Pi.Function.module.{0, u_1, u_1} (Fin b) K K
+            (@DivisionSemiring.toSemiring.{u_1} K
+              (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+            (@Semiring.toAddCommMonoid.{u_1} K
+              (@DivisionSemiring.toSemiring.{u_1} K
+                (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+            (@Semiring.toModule.{u_1} K
+              (@DivisionSemiring.toSemiring.{u_1} K
+                (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))))
+        (@SetLike.instMembership.{u_1, u_1}
+          (@Submodule.{u_1, u_1} K (Fin b → K)
+            (@DivisionSemiring.toSemiring.{u_1} K
+              (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+            (@Pi.addCommMonoid.{0, u_1} (Fin b) (fun a => K) fun i =>
+              @Semiring.toAddCommMonoid.{u_1} K
+                (@DivisionSemiring.toSemiring.{u_1} K
+                  (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+            (@Pi.Function.module.{0, u_1, u_1} (Fin b) K K
+              (@DivisionSemiring.toSemiring.{u_1} K
+                (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+              (@Semiring.toAddCommMonoid.{u_1} K
+                (@DivisionSemiring.toSemiring.{u_1} K
+                  (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+              (@Semiring.toModule.{u_1} K
+                (@DivisionSemiring.toSemiring.{u_1} K
+                  (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))))
+          (Fin b → K)
+          (@Submodule.setLike.{u_1, u_1} K (Fin b → K)
+            (@DivisionSemiring.toSemiring.{u_1} K
+              (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+            (@Pi.addCommMonoid.{0, u_1} (Fin b) (fun a => K) fun i =>
+              @Semiring.toAddCommMonoid.{u_1} K
+                (@DivisionSemiring.toSemiring.{u_1} K
+                  (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+            (@Pi.Function.module.{0, u_1, u_1} (Fin b) K K
+              (@DivisionSemiring.toSemiring.{u_1} K
+                (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+              (@Semiring.toAddCommMonoid.{u_1} K
+                (@DivisionSemiring.toSemiring.{u_1} K
+                  (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+              (@Semiring.toModule.{u_1} K
+                (@DivisionSemiring.toSemiring.{u_1} K
+                  (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))))
+        (@Quantum.stable.{u_1} K inst b r C L) w →
+      @Membership.mem.{u_1, u_1} (Fin b → K)
+        (@Submodule.{u_1, u_1} K (Fin b → K)
+          (@DivisionSemiring.toSemiring.{u_1} K
+            (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+          (@Pi.addCommMonoid.{0, u_1} (Fin b) (fun a => K) fun i =>
+            @Semiring.toAddCommMonoid.{u_1} K
+              (@DivisionSemiring.toSemiring.{u_1} K
+                (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+          (@Pi.Function.module.{0, u_1, u_1} (Fin b) K K
+            (@DivisionSemiring.toSemiring.{u_1} K
+              (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+            (@Semiring.toAddCommMonoid.{u_1} K
+              (@DivisionSemiring.toSemiring.{u_1} K
+                (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+            (@Semiring.toModule.{u_1} K
+              (@DivisionSemiring.toSemiring.{u_1} K
+                (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))))
+        (@SetLike.instMembership.{u_1, u_1}
+          (@Submodule.{u_1, u_1} K (Fin b → K)
+            (@DivisionSemiring.toSemiring.{u_1} K
+              (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+            (@Pi.addCommMonoid.{0, u_1} (Fin b) (fun a => K) fun i =>
+              @Semiring.toAddCommMonoid.{u_1} K
+                (@DivisionSemiring.toSemiring.{u_1} K
+                  (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+            (@Pi.Function.module.{0, u_1, u_1} (Fin b) K K
+              (@DivisionSemiring.toSemiring.{u_1} K
+                (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+              (@Semiring.toAddCommMonoid.{u_1} K
+                (@DivisionSemiring.toSemiring.{u_1} K
+                  (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+              (@Semiring.toModule.{u_1} K
+                (@DivisionSemiring.toSemiring.{u_1} K
+                  (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))))
+          (Fin b → K)
+          (@Submodule.setLike.{u_1, u_1} K (Fin b → K)
+            (@DivisionSemiring.toSemiring.{u_1} K
+              (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+            (@Pi.addCommMonoid.{0, u_1} (Fin b) (fun a => K) fun i =>
+              @Semiring.toAddCommMonoid.{u_1} K
+                (@DivisionSemiring.toSemiring.{u_1} K
+                  (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+            (@Pi.Function.module.{0, u_1, u_1} (Fin b) K K
+              (@DivisionSemiring.toSemiring.{u_1} K
+                (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+              (@Semiring.toAddCommMonoid.{u_1} K
+                (@DivisionSemiring.toSemiring.{u_1} K
+                  (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+              (@Semiring.toModule.{u_1} K
+                (@DivisionSemiring.toSemiring.{u_1} K
+                  (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))))
+        (@Quantum.stable.{u_1} K inst b r C L)
+        (@Matrix.mulVec.{u_1, 0, 0} (Fin b) (Fin b) K
+          (@NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring.{u_1} K
+            (@NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing.{u_1} K
+              (@NonUnitalCommRing.toNonUnitalNonAssocCommRing.{u_1} K
+                (@CommRing.toNonUnitalCommRing.{u_1} K (@Field.toCommRing.{u_1} K inst)))))
+          (Fin.fintype b) C w)
+def Quantum.Restriction.{u_1} : {K : Type u_1} →
+  [Field.{u_1} K] → {b r : Nat} → Matrix.{0, 0, u_1} (Fin b) (Fin b) K → Matrix.{0, 0, u_1} (Fin r) (Fin b) K → Prop :=
+fun {K} [inst : Field.{u_1} K] {b r} C L =>
+  @IsUnit.{u_1} (Matrix.{0, 0, u_1} (Fin b) (Fin b) K)
+      (@Semiring.toMonoid.{u_1} (Matrix.{0, 0, u_1} (Fin b) (Fin b) K)
+        (@Matrix.semiring.{u_1, 0} (Fin b) K
+          (@DivisionSemiring.toSemiring.{u_1} K
+            (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+          (Fin.fintype b) (instDecidableEqFin b)))
+      C →
+    ∀ (h : @Quantum.Invariance.{u_1} K inst b r C L),
+      @Function.Bijective.{u_1 + 1, u_1 + 1} (↥(@Quantum.stable.{u_1} K inst b r C L))
+        (↥(@Quantum.stable.{u_1} K inst b r C L))
+        (@DFunLike.coe.{u_1 + 1, u_1 + 1, u_1 + 1}
+          (@LinearMap.{u_1, u_1, u_1, u_1} K K
+            (@CommSemiring.toSemiring.{u_1} K (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+            (@CommSemiring.toSemiring.{u_1} K (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+            (@RingHom.id.{u_1} K
+              (@Semiring.toNonAssocSemiring.{u_1} K
+                (@CommSemiring.toSemiring.{u_1} K
+                  (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+            (↥(@Quantum.stable.{u_1} K inst b r C L)) (↥(@Quantum.stable.{u_1} K inst b r C L))
+            (@Submodule.addCommMonoid.{u_1, u_1} K (Fin b → K)
+              (@CommSemiring.toSemiring.{u_1} K (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+              (@Pi.addCommMonoid.{0, u_1} (Fin b) (fun a => K) fun i =>
+                @Semiring.toAddCommMonoid.{u_1} K
+                  (@CommSemiring.toSemiring.{u_1} K
+                    (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+              (@Pi.Function.module.{0, u_1, u_1} (Fin b) K K
+                (@CommSemiring.toSemiring.{u_1} K (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+                (@Semiring.toAddCommMonoid.{u_1} K
+                  (@CommSemiring.toSemiring.{u_1} K
+                    (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                (@Semiring.toModule.{u_1} K
+                  (@CommSemiring.toSemiring.{u_1} K
+                    (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+              (@Quantum.stable.{u_1} K inst b r C L))
+            (@Submodule.addCommMonoid.{u_1, u_1} K (Fin b → K)
+              (@CommSemiring.toSemiring.{u_1} K (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+              (@Pi.addCommMonoid.{0, u_1} (Fin b) (fun a => K) fun i =>
+                @Semiring.toAddCommMonoid.{u_1} K
+                  (@CommSemiring.toSemiring.{u_1} K
+                    (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+              (@Pi.Function.module.{0, u_1, u_1} (Fin b) K K
+                (@CommSemiring.toSemiring.{u_1} K (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+                (@Semiring.toAddCommMonoid.{u_1} K
+                  (@CommSemiring.toSemiring.{u_1} K
+                    (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                (@Semiring.toModule.{u_1} K
+                  (@CommSemiring.toSemiring.{u_1} K
+                    (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+              (@Quantum.stable.{u_1} K inst b r C L))
+            (@Submodule.module.{u_1, u_1} K (Fin b → K)
+              (@CommSemiring.toSemiring.{u_1} K (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+              (@Pi.addCommMonoid.{0, u_1} (Fin b) (fun a => K) fun i =>
+                @Semiring.toAddCommMonoid.{u_1} K
+                  (@CommSemiring.toSemiring.{u_1} K
+                    (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+              (@Pi.Function.module.{0, u_1, u_1} (Fin b) K K
+                (@CommSemiring.toSemiring.{u_1} K (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+                (@Semiring.toAddCommMonoid.{u_1} K
+                  (@CommSemiring.toSemiring.{u_1} K
+                    (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                (@Semiring.toModule.{u_1} K
+                  (@CommSemiring.toSemiring.{u_1} K
+                    (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+              (@Quantum.stable.{u_1} K inst b r C L))
+            (@Submodule.module.{u_1, u_1} K (Fin b → K)
+              (@CommSemiring.toSemiring.{u_1} K (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+              (@Pi.addCommMonoid.{0, u_1} (Fin b) (fun a => K) fun i =>
+                @Semiring.toAddCommMonoid.{u_1} K
+                  (@CommSemiring.toSemiring.{u_1} K
+                    (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+              (@Pi.Function.module.{0, u_1, u_1} (Fin b) K K
+                (@CommSemiring.toSemiring.{u_1} K (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+                (@Semiring.toAddCommMonoid.{u_1} K
+                  (@CommSemiring.toSemiring.{u_1} K
+                    (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                (@Semiring.toModule.{u_1} K
+                  (@CommSemiring.toSemiring.{u_1} K
+                    (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+              (@Quantum.stable.{u_1} K inst b r C L)))
+          (↥(@Quantum.stable.{u_1} K inst b r C L)) (fun x => ↥(@Quantum.stable.{u_1} K inst b r C L))
+          (@LinearMap.instFunLike.{u_1, u_1, u_1, u_1} K K (↥(@Quantum.stable.{u_1} K inst b r C L))
+            (↥(@Quantum.stable.{u_1} K inst b r C L))
+            (@CommSemiring.toSemiring.{u_1} K (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+            (@CommSemiring.toSemiring.{u_1} K (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+            (@Submodule.addCommMonoid.{u_1, u_1} K (Fin b → K)
+              (@CommSemiring.toSemiring.{u_1} K (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+              (@Pi.addCommMonoid.{0, u_1} (Fin b) (fun a => K) fun i =>
+                @Semiring.toAddCommMonoid.{u_1} K
+                  (@CommSemiring.toSemiring.{u_1} K
+                    (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+              (@Pi.Function.module.{0, u_1, u_1} (Fin b) K K
+                (@CommSemiring.toSemiring.{u_1} K (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+                (@Semiring.toAddCommMonoid.{u_1} K
+                  (@CommSemiring.toSemiring.{u_1} K
+                    (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                (@Semiring.toModule.{u_1} K
+                  (@CommSemiring.toSemiring.{u_1} K
+                    (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+              (@Quantum.stable.{u_1} K inst b r C L))
+            (@Submodule.addCommMonoid.{u_1, u_1} K (Fin b → K)
+              (@CommSemiring.toSemiring.{u_1} K (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+              (@Pi.addCommMonoid.{0, u_1} (Fin b) (fun a => K) fun i =>
+                @Semiring.toAddCommMonoid.{u_1} K
+                  (@CommSemiring.toSemiring.{u_1} K
+                    (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+              (@Pi.Function.module.{0, u_1, u_1} (Fin b) K K
+                (@CommSemiring.toSemiring.{u_1} K (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+                (@Semiring.toAddCommMonoid.{u_1} K
+                  (@CommSemiring.toSemiring.{u_1} K
+                    (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                (@Semiring.toModule.{u_1} K
+                  (@CommSemiring.toSemiring.{u_1} K
+                    (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+              (@Quantum.stable.{u_1} K inst b r C L))
+            (@Submodule.module.{u_1, u_1} K (Fin b → K)
+              (@CommSemiring.toSemiring.{u_1} K (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+              (@Pi.addCommMonoid.{0, u_1} (Fin b) (fun a => K) fun i =>
+                @Semiring.toAddCommMonoid.{u_1} K
+                  (@CommSemiring.toSemiring.{u_1} K
+                    (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+              (@Pi.Function.module.{0, u_1, u_1} (Fin b) K K
+                (@CommSemiring.toSemiring.{u_1} K (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+                (@Semiring.toAddCommMonoid.{u_1} K
+                  (@CommSemiring.toSemiring.{u_1} K
+                    (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                (@Semiring.toModule.{u_1} K
+                  (@CommSemiring.toSemiring.{u_1} K
+                    (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+              (@Quantum.stable.{u_1} K inst b r C L))
+            (@Submodule.module.{u_1, u_1} K (Fin b → K)
+              (@CommSemiring.toSemiring.{u_1} K (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+              (@Pi.addCommMonoid.{0, u_1} (Fin b) (fun a => K) fun i =>
+                @Semiring.toAddCommMonoid.{u_1} K
+                  (@CommSemiring.toSemiring.{u_1} K
+                    (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+              (@Pi.Function.module.{0, u_1, u_1} (Fin b) K K
+                (@CommSemiring.toSemiring.{u_1} K (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+                (@Semiring.toAddCommMonoid.{u_1} K
+                  (@CommSemiring.toSemiring.{u_1} K
+                    (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                (@Semiring.toModule.{u_1} K
+                  (@CommSemiring.toSemiring.{u_1} K
+                    (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+              (@Quantum.stable.{u_1} K inst b r C L))
+            (@RingHom.id.{u_1} K
+              (@Semiring.toNonAssocSemiring.{u_1} K
+                (@CommSemiring.toSemiring.{u_1} K
+                  (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))))
+          (@LinearMap.restrict.{u_1, u_1, u_1, u_1} K K (Fin b → K) (Fin b → K)
+            (@CommSemiring.toSemiring.{u_1} K (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+            (@CommSemiring.toSemiring.{u_1} K (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+            (@Pi.addCommMonoid.{0, u_1} (Fin b) (fun a => K) fun i =>
+              @Semiring.toAddCommMonoid.{u_1} K
+                (@CommSemiring.toSemiring.{u_1} K
+                  (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+            (@Pi.addCommMonoid.{0, u_1} (Fin b) (fun a => K) fun i =>
+              @Semiring.toAddCommMonoid.{u_1} K
+                (@CommSemiring.toSemiring.{u_1} K
+                  (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+            (@Pi.Function.module.{0, u_1, u_1} (Fin b) K K
+              (@CommSemiring.toSemiring.{u_1} K (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+              (@Semiring.toAddCommMonoid.{u_1} K
+                (@CommSemiring.toSemiring.{u_1} K
+                  (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+              (@Semiring.toModule.{u_1} K
+                (@CommSemiring.toSemiring.{u_1} K
+                  (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+            (@Pi.Function.module.{0, u_1, u_1} (Fin b) K K
+              (@CommSemiring.toSemiring.{u_1} K (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+              (@Semiring.toAddCommMonoid.{u_1} K
+                (@CommSemiring.toSemiring.{u_1} K
+                  (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+              (@Semiring.toModule.{u_1} K
+                (@CommSemiring.toSemiring.{u_1} K
+                  (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+            (@RingHom.id.{u_1} K
+              (@Semiring.toNonAssocSemiring.{u_1} K
+                (@CommSemiring.toSemiring.{u_1} K
+                  (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+            (@Matrix.mulVecLin.{u_1, 0, 0} K (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))
+              (Fin b) (Fin b) (Fin.fintype b) C)
+            (@Quantum.stable.{u_1} K inst b r C L) (@Quantum.stable.{u_1} K inst b r C L) h))
+def Quantum.MaximalMinor.{u_1} : {K : Type u_1} →
+  [inst : Field.{u_1} K] →
+    {N : Nat} →
+      Matrix.{0, 0, u_1} (Fin N) (Fin N)
+          (@Polynomial.{u_1} K
+            (@DivisionSemiring.toSemiring.{u_1} K
+              (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))) →
+        Nat → Nat → Prop :=
+fun {K} [inst : Field.{u_1} K] {N} H d B =>
+  @LT.lt.{0} Nat instLTNat d N →
+    @Eq.{1} Nat
+        (@Matrix.rank.{0, 0, u_1} (Fin N) (Fin N)
+          (@FractionRing.{u_1}
+            (@Polynomial.{u_1} K
+              (@DivisionSemiring.toSemiring.{u_1} K
+                (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+            (@Polynomial.commRing.{u_1} K (@Field.toCommRing.{u_1} K inst)))
+          (Fin.fintype N)
+          (@OreLocalization.instCommSemiring.{u_1}
+            (@Polynomial.{u_1} K
+              (@DivisionSemiring.toSemiring.{u_1} K
+                (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+            (@Polynomial.commSemiring.{u_1} K (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+            (@nonZeroDivisors.{u_1}
+              (@Polynomial.{u_1} K
+                (@DivisionSemiring.toSemiring.{u_1} K
+                  (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+              (@Semiring.toMonoidWithZero.{u_1}
+                (@Polynomial.{u_1} K
+                  (@DivisionSemiring.toSemiring.{u_1} K
+                    (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                (@CommSemiring.toSemiring.{u_1}
+                  (@Polynomial.{u_1} K
+                    (@DivisionSemiring.toSemiring.{u_1} K
+                      (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                  (@CommRing.toCommSemiring.{u_1}
+                    (@Polynomial.{u_1} K
+                      (@DivisionSemiring.toSemiring.{u_1} K
+                        (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                    (@Polynomial.commRing.{u_1} K (@Field.toCommRing.{u_1} K inst))))))
+            (@OreLocalization.oreSetComm.{u_1}
+              (@Polynomial.{u_1} K
+                (@DivisionSemiring.toSemiring.{u_1} K
+                  (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+              (@CommRing.toCommMonoid.{u_1}
+                (@Polynomial.{u_1} K
+                  (@DivisionSemiring.toSemiring.{u_1} K
+                    (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                (@Polynomial.commRing.{u_1} K (@Field.toCommRing.{u_1} K inst)))
+              (@nonZeroDivisors.{u_1}
+                (@Polynomial.{u_1} K
+                  (@DivisionSemiring.toSemiring.{u_1} K
+                    (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                (@Semiring.toMonoidWithZero.{u_1}
+                  (@Polynomial.{u_1} K
+                    (@DivisionSemiring.toSemiring.{u_1} K
+                      (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                  (@CommSemiring.toSemiring.{u_1}
+                    (@Polynomial.{u_1} K
+                      (@DivisionSemiring.toSemiring.{u_1} K
+                        (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                    (@CommRing.toCommSemiring.{u_1}
+                      (@Polynomial.{u_1} K
+                        (@DivisionSemiring.toSemiring.{u_1} K
+                          (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                      (@Polynomial.commRing.{u_1} K (@Field.toCommRing.{u_1} K inst))))))))
+          (@Matrix.map.{u_1, u_1, 0, 0} (Fin N) (Fin N)
+            (@Polynomial.{u_1} K
+              (@DivisionSemiring.toSemiring.{u_1} K
+                (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+            (@FractionRing.{u_1}
+              (@Polynomial.{u_1} K
+                (@DivisionSemiring.toSemiring.{u_1} K
+                  (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+              (@Polynomial.commRing.{u_1} K (@Field.toCommRing.{u_1} K inst)))
+            H
+            (@DFunLike.coe.{u_1 + 1, u_1 + 1, u_1 + 1}
+              (@RingHom.{u_1, u_1}
+                (@Polynomial.{u_1} K
+                  (@DivisionSemiring.toSemiring.{u_1} K
+                    (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                (@FractionRing.{u_1}
+                  (@Polynomial.{u_1} K
+                    (@DivisionSemiring.toSemiring.{u_1} K
+                      (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                  (@Polynomial.commRing.{u_1} K (@Field.toCommRing.{u_1} K inst)))
+                (@Semiring.toNonAssocSemiring.{u_1}
+                  (@Polynomial.{u_1} K
+                    (@DivisionSemiring.toSemiring.{u_1} K
+                      (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                  (@CommSemiring.toSemiring.{u_1}
+                    (@Polynomial.{u_1} K
+                      (@DivisionSemiring.toSemiring.{u_1} K
+                        (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                    (@Polynomial.commSemiring.{u_1} K
+                      (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+                (@Semiring.toNonAssocSemiring.{u_1}
+                  (@FractionRing.{u_1}
+                    (@Polynomial.{u_1} K
+                      (@DivisionSemiring.toSemiring.{u_1} K
+                        (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                    (@Polynomial.commRing.{u_1} K (@Field.toCommRing.{u_1} K inst)))
+                  (@OreLocalization.instSemiring.{u_1}
+                    (@Polynomial.{u_1} K
+                      (@DivisionSemiring.toSemiring.{u_1} K
+                        (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                    (@Polynomial.semiring.{u_1} K
+                      (@DivisionSemiring.toSemiring.{u_1} K
+                        (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                    (@nonZeroDivisors.{u_1}
+                      (@Polynomial.{u_1} K
+                        (@DivisionSemiring.toSemiring.{u_1} K
+                          (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                      (@Semiring.toMonoidWithZero.{u_1}
+                        (@Polynomial.{u_1} K
+                          (@DivisionSemiring.toSemiring.{u_1} K
+                            (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                        (@CommSemiring.toSemiring.{u_1}
+                          (@Polynomial.{u_1} K
+                            (@DivisionSemiring.toSemiring.{u_1} K
+                              (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                          (@CommRing.toCommSemiring.{u_1}
+                            (@Polynomial.{u_1} K
+                              (@DivisionSemiring.toSemiring.{u_1} K
+                                (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                            (@Polynomial.commRing.{u_1} K (@Field.toCommRing.{u_1} K inst))))))
+                    (@OreLocalization.oreSetComm.{u_1}
+                      (@Polynomial.{u_1} K
+                        (@DivisionSemiring.toSemiring.{u_1} K
+                          (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                      (@CommRing.toCommMonoid.{u_1}
+                        (@Polynomial.{u_1} K
+                          (@DivisionSemiring.toSemiring.{u_1} K
+                            (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                        (@Polynomial.commRing.{u_1} K (@Field.toCommRing.{u_1} K inst)))
+                      (@nonZeroDivisors.{u_1}
+                        (@Polynomial.{u_1} K
+                          (@DivisionSemiring.toSemiring.{u_1} K
+                            (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                        (@Semiring.toMonoidWithZero.{u_1}
+                          (@Polynomial.{u_1} K
+                            (@DivisionSemiring.toSemiring.{u_1} K
+                              (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                          (@CommSemiring.toSemiring.{u_1}
+                            (@Polynomial.{u_1} K
+                              (@DivisionSemiring.toSemiring.{u_1} K
+                                (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                            (@CommRing.toCommSemiring.{u_1}
+                              (@Polynomial.{u_1} K
+                                (@DivisionSemiring.toSemiring.{u_1} K
+                                  (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                              (@Polynomial.commRing.{u_1} K (@Field.toCommRing.{u_1} K inst))))))))))
+              (@Polynomial.{u_1} K
+                (@DivisionSemiring.toSemiring.{u_1} K
+                  (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+              (fun x =>
+                @FractionRing.{u_1}
+                  (@Polynomial.{u_1} K
+                    (@DivisionSemiring.toSemiring.{u_1} K
+                      (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                  (@Polynomial.commRing.{u_1} K (@Field.toCommRing.{u_1} K inst)))
+              (@RingHom.instFunLike.{u_1, u_1}
+                (@Polynomial.{u_1} K
+                  (@DivisionSemiring.toSemiring.{u_1} K
+                    (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                (@FractionRing.{u_1}
+                  (@Polynomial.{u_1} K
+                    (@DivisionSemiring.toSemiring.{u_1} K
+                      (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                  (@Polynomial.commRing.{u_1} K (@Field.toCommRing.{u_1} K inst)))
+                (@Semiring.toNonAssocSemiring.{u_1}
+                  (@Polynomial.{u_1} K
+                    (@DivisionSemiring.toSemiring.{u_1} K
+                      (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                  (@CommSemiring.toSemiring.{u_1}
+                    (@Polynomial.{u_1} K
+                      (@DivisionSemiring.toSemiring.{u_1} K
+                        (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                    (@Polynomial.commSemiring.{u_1} K
+                      (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+                (@Semiring.toNonAssocSemiring.{u_1}
+                  (@FractionRing.{u_1}
+                    (@Polynomial.{u_1} K
+                      (@DivisionSemiring.toSemiring.{u_1} K
+                        (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                    (@Polynomial.commRing.{u_1} K (@Field.toCommRing.{u_1} K inst)))
+                  (@OreLocalization.instSemiring.{u_1}
+                    (@Polynomial.{u_1} K
+                      (@DivisionSemiring.toSemiring.{u_1} K
+                        (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                    (@Polynomial.semiring.{u_1} K
+                      (@DivisionSemiring.toSemiring.{u_1} K
+                        (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                    (@nonZeroDivisors.{u_1}
+                      (@Polynomial.{u_1} K
+                        (@DivisionSemiring.toSemiring.{u_1} K
+                          (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                      (@Semiring.toMonoidWithZero.{u_1}
+                        (@Polynomial.{u_1} K
+                          (@DivisionSemiring.toSemiring.{u_1} K
+                            (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                        (@CommSemiring.toSemiring.{u_1}
+                          (@Polynomial.{u_1} K
+                            (@DivisionSemiring.toSemiring.{u_1} K
+                              (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                          (@CommRing.toCommSemiring.{u_1}
+                            (@Polynomial.{u_1} K
+                              (@DivisionSemiring.toSemiring.{u_1} K
+                                (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                            (@Polynomial.commRing.{u_1} K (@Field.toCommRing.{u_1} K inst))))))
+                    (@OreLocalization.oreSetComm.{u_1}
+                      (@Polynomial.{u_1} K
+                        (@DivisionSemiring.toSemiring.{u_1} K
+                          (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                      (@CommRing.toCommMonoid.{u_1}
+                        (@Polynomial.{u_1} K
+                          (@DivisionSemiring.toSemiring.{u_1} K
+                            (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                        (@Polynomial.commRing.{u_1} K (@Field.toCommRing.{u_1} K inst)))
+                      (@nonZeroDivisors.{u_1}
+                        (@Polynomial.{u_1} K
+                          (@DivisionSemiring.toSemiring.{u_1} K
+                            (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                        (@Semiring.toMonoidWithZero.{u_1}
+                          (@Polynomial.{u_1} K
+                            (@DivisionSemiring.toSemiring.{u_1} K
+                              (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                          (@CommSemiring.toSemiring.{u_1}
+                            (@Polynomial.{u_1} K
+                              (@DivisionSemiring.toSemiring.{u_1} K
+                                (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                            (@CommRing.toCommSemiring.{u_1}
+                              (@Polynomial.{u_1} K
+                                (@DivisionSemiring.toSemiring.{u_1} K
+                                  (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                              (@Polynomial.commRing.{u_1} K (@Field.toCommRing.{u_1} K inst))))))))))
+              (@algebraMap.{u_1, u_1}
+                (@Polynomial.{u_1} K
+                  (@DivisionSemiring.toSemiring.{u_1} K
+                    (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                (@FractionRing.{u_1}
+                  (@Polynomial.{u_1} K
+                    (@DivisionSemiring.toSemiring.{u_1} K
+                      (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                  (@Polynomial.commRing.{u_1} K (@Field.toCommRing.{u_1} K inst)))
+                (@Polynomial.commSemiring.{u_1} K (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+                (@OreLocalization.instSemiring.{u_1}
+                  (@Polynomial.{u_1} K
+                    (@DivisionSemiring.toSemiring.{u_1} K
+                      (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                  (@Polynomial.semiring.{u_1} K
+                    (@DivisionSemiring.toSemiring.{u_1} K
+                      (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                  (@nonZeroDivisors.{u_1}
+                    (@Polynomial.{u_1} K
+                      (@DivisionSemiring.toSemiring.{u_1} K
+                        (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                    (@Semiring.toMonoidWithZero.{u_1}
+                      (@Polynomial.{u_1} K
+                        (@DivisionSemiring.toSemiring.{u_1} K
+                          (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                      (@CommSemiring.toSemiring.{u_1}
+                        (@Polynomial.{u_1} K
+                          (@DivisionSemiring.toSemiring.{u_1} K
+                            (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                        (@CommRing.toCommSemiring.{u_1}
+                          (@Polynomial.{u_1} K
+                            (@DivisionSemiring.toSemiring.{u_1} K
+                              (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                          (@Polynomial.commRing.{u_1} K (@Field.toCommRing.{u_1} K inst))))))
+                  (@OreLocalization.oreSetComm.{u_1}
+                    (@Polynomial.{u_1} K
+                      (@DivisionSemiring.toSemiring.{u_1} K
+                        (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                    (@CommRing.toCommMonoid.{u_1}
+                      (@Polynomial.{u_1} K
+                        (@DivisionSemiring.toSemiring.{u_1} K
+                          (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                      (@Polynomial.commRing.{u_1} K (@Field.toCommRing.{u_1} K inst)))
+                    (@nonZeroDivisors.{u_1}
+                      (@Polynomial.{u_1} K
+                        (@DivisionSemiring.toSemiring.{u_1} K
+                          (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                      (@Semiring.toMonoidWithZero.{u_1}
+                        (@Polynomial.{u_1} K
+                          (@DivisionSemiring.toSemiring.{u_1} K
+                            (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                        (@CommSemiring.toSemiring.{u_1}
+                          (@Polynomial.{u_1} K
+                            (@DivisionSemiring.toSemiring.{u_1} K
+                              (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                          (@CommRing.toCommSemiring.{u_1}
+                            (@Polynomial.{u_1} K
+                              (@DivisionSemiring.toSemiring.{u_1} K
+                                (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                            (@Polynomial.commRing.{u_1} K (@Field.toCommRing.{u_1} K inst))))))))
+                (@OreLocalization.instAlgebra.{u_1, u_1}
+                  (@Polynomial.{u_1} K
+                    (@DivisionSemiring.toSemiring.{u_1} K
+                      (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                  (@Polynomial.semiring.{u_1} K
+                    (@DivisionSemiring.toSemiring.{u_1} K
+                      (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                  (@nonZeroDivisors.{u_1}
+                    (@Polynomial.{u_1} K
+                      (@DivisionSemiring.toSemiring.{u_1} K
+                        (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                    (@Semiring.toMonoidWithZero.{u_1}
+                      (@Polynomial.{u_1} K
+                        (@DivisionSemiring.toSemiring.{u_1} K
+                          (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                      (@CommSemiring.toSemiring.{u_1}
+                        (@Polynomial.{u_1} K
+                          (@DivisionSemiring.toSemiring.{u_1} K
+                            (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                        (@CommRing.toCommSemiring.{u_1}
+                          (@Polynomial.{u_1} K
+                            (@DivisionSemiring.toSemiring.{u_1} K
+                              (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                          (@Polynomial.commRing.{u_1} K (@Field.toCommRing.{u_1} K inst))))))
+                  (@OreLocalization.oreSetComm.{u_1}
+                    (@Polynomial.{u_1} K
+                      (@DivisionSemiring.toSemiring.{u_1} K
+                        (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                    (@CommRing.toCommMonoid.{u_1}
+                      (@Polynomial.{u_1} K
+                        (@DivisionSemiring.toSemiring.{u_1} K
+                          (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                      (@Polynomial.commRing.{u_1} K (@Field.toCommRing.{u_1} K inst)))
+                    (@nonZeroDivisors.{u_1}
+                      (@Polynomial.{u_1} K
+                        (@DivisionSemiring.toSemiring.{u_1} K
+                          (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                      (@Semiring.toMonoidWithZero.{u_1}
+                        (@Polynomial.{u_1} K
+                          (@DivisionSemiring.toSemiring.{u_1} K
+                            (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                        (@CommSemiring.toSemiring.{u_1}
+                          (@Polynomial.{u_1} K
+                            (@DivisionSemiring.toSemiring.{u_1} K
+                              (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                          (@CommRing.toCommSemiring.{u_1}
+                            (@Polynomial.{u_1} K
+                              (@DivisionSemiring.toSemiring.{u_1} K
+                                (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                            (@Polynomial.commRing.{u_1} K (@Field.toCommRing.{u_1} K inst)))))))
+                  (@Polynomial.{u_1} K
+                    (@DivisionSemiring.toSemiring.{u_1} K
+                      (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                  (@Polynomial.commSemiring.{u_1} K
+                    (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+                  (@Algebra.id.{u_1}
+                    (@Polynomial.{u_1} K
+                      (@DivisionSemiring.toSemiring.{u_1} K
+                        (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                    (@Polynomial.commSemiring.{u_1} K
+                      (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))))))
+        d →
+      @Quantum.minorBound.{u_1} K inst N H d B → @Quantum.shortPair.{u_1} K inst N H B
+def Quantum.stable.{u_1} : {K : Type u_1} →
+  [inst : Field.{u_1} K] →
+    {b r : Nat} →
+      Matrix.{0, 0, u_1} (Fin b) (Fin b) K →
+        Matrix.{0, 0, u_1} (Fin r) (Fin b) K →
+          @Submodule.{u_1, u_1} K (Fin b → K)
+            (@DivisionSemiring.toSemiring.{u_1} K
+              (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+            (@Pi.addCommMonoid.{0, u_1} (Fin b) (fun a => K) fun i =>
+              @Semiring.toAddCommMonoid.{u_1} K
+                (@DivisionSemiring.toSemiring.{u_1} K
+                  (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+            (@Pi.Function.module.{0, u_1, u_1} (Fin b) K K
+              (@DivisionSemiring.toSemiring.{u_1} K
+                (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+              (@Semiring.toAddCommMonoid.{u_1} K
+                (@DivisionSemiring.toSemiring.{u_1} K
+                  (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+              (@Semiring.toModule.{u_1} K
+                (@DivisionSemiring.toSemiring.{u_1} K
+                  (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))) :=
+fun {K} [inst : Field.{u_1} K] {b r} C L =>
+  ⨅ j,
+    @LinearMap.ker.{u_1, u_1, u_1, u_1} K K (Fin b → K) (Fin r → K)
+      (@DivisionSemiring.toSemiring.{u_1} K (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+      (@CommSemiring.toSemiring.{u_1} K (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+      (@Pi.addCommMonoid.{0, u_1} (Fin b) (fun a => K) fun i =>
+        @Semiring.toAddCommMonoid.{u_1} K
+          (@DivisionSemiring.toSemiring.{u_1} K
+            (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+      (@Pi.addCommMonoid.{0, u_1} (Fin r) (fun a => K) fun i =>
+        @Semiring.toAddCommMonoid.{u_1} K
+          (@CommSemiring.toSemiring.{u_1} K (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+      (@Pi.Function.module.{0, u_1, u_1} (Fin b) K K
+        (@DivisionSemiring.toSemiring.{u_1} K (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+        (@Semiring.toAddCommMonoid.{u_1} K
+          (@DivisionSemiring.toSemiring.{u_1} K
+            (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+        (@Semiring.toModule.{u_1} K
+          (@DivisionSemiring.toSemiring.{u_1} K
+            (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+      (@Pi.Function.module.{0, u_1, u_1} (Fin r) K K
+        (@CommSemiring.toSemiring.{u_1} K (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+        (@Semiring.toAddCommMonoid.{u_1} K
+          (@CommSemiring.toSemiring.{u_1} K (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+        (@Semiring.toModule.{u_1} K
+          (@CommSemiring.toSemiring.{u_1} K (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+      (@RingHom.id.{u_1} K
+        (@Semiring.toNonAssocSemiring.{u_1} K
+          (@CommSemiring.toSemiring.{u_1} K (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+      (@LinearMap.comp.{u_1, u_1, u_1, u_1, u_1, u_1} K K K (Fin b → K) (Fin b → K) (Fin r → K)
+        (@DivisionSemiring.toSemiring.{u_1} K (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+        (@CommSemiring.toSemiring.{u_1} K (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+        (@CommSemiring.toSemiring.{u_1} K (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+        (@Pi.addCommMonoid.{0, u_1} (Fin b) (fun a => K) fun i =>
+          @Semiring.toAddCommMonoid.{u_1} K
+            (@DivisionSemiring.toSemiring.{u_1} K
+              (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+        (@Pi.addCommMonoid.{0, u_1} (Fin b) (fun a => K) fun i =>
+          @Semiring.toAddCommMonoid.{u_1} K
+            (@CommSemiring.toSemiring.{u_1} K (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+        (@Pi.addCommMonoid.{0, u_1} (Fin r) (fun a => K) fun i =>
+          @Semiring.toAddCommMonoid.{u_1} K
+            (@CommSemiring.toSemiring.{u_1} K (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+        (@Pi.Function.module.{0, u_1, u_1} (Fin b) K K
+          (@DivisionSemiring.toSemiring.{u_1} K
+            (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+          (@Semiring.toAddCommMonoid.{u_1} K
+            (@DivisionSemiring.toSemiring.{u_1} K
+              (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+          (@Semiring.toModule.{u_1} K
+            (@DivisionSemiring.toSemiring.{u_1} K
+              (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+        (@Pi.Function.module.{0, u_1, u_1} (Fin b) K K
+          (@CommSemiring.toSemiring.{u_1} K (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+          (@Semiring.toAddCommMonoid.{u_1} K
+            (@CommSemiring.toSemiring.{u_1} K (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+          (@Semiring.toModule.{u_1} K
+            (@CommSemiring.toSemiring.{u_1} K (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+        (@Pi.Function.module.{0, u_1, u_1} (Fin r) K K
+          (@CommSemiring.toSemiring.{u_1} K (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+          (@Semiring.toAddCommMonoid.{u_1} K
+            (@CommSemiring.toSemiring.{u_1} K (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+          (@Semiring.toModule.{u_1} K
+            (@CommSemiring.toSemiring.{u_1} K (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+        (@RingHom.id.{u_1} K
+          (@Semiring.toNonAssocSemiring.{u_1} K
+            (@CommSemiring.toSemiring.{u_1} K (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+        (@RingHom.id.{u_1} K
+          (@Semiring.toNonAssocSemiring.{u_1} K
+            (@CommSemiring.toSemiring.{u_1} K (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+        (@RingHom.id.{u_1} K
+          (@Semiring.toNonAssocSemiring.{u_1} K
+            (@CommSemiring.toSemiring.{u_1} K (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))
+        ⋯
+        (@Matrix.mulVecLin.{u_1, 0, 0} K (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)) (Fin r)
+          (Fin b) (Fin.fintype b) L)
+        (@Matrix.mulVecLin.{u_1, 0, 0} K (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)) (Fin b)
+          (Fin b) (Fin.fintype b)
+          (@HPow.hPow.{u_1, 0, u_1} (Matrix.{0, 0, u_1} (Fin b) (Fin b) K) Nat (Matrix.{0, 0, u_1} (Fin b) (Fin b) K)
+            (@instHPow.{u_1, 0} (Matrix.{0, 0, u_1} (Fin b) (Fin b) K) Nat
+              (@NPow.toPow.{u_1} (Matrix.{0, 0, u_1} (Fin b) (Fin b) K)
+                (@Monoid.toNPow.{u_1} (Matrix.{0, 0, u_1} (Fin b) (Fin b) K)
+                  (@Semiring.toMonoid.{u_1} (Matrix.{0, 0, u_1} (Fin b) (Fin b) K)
+                    (@Matrix.semiring.{u_1, 0} (Fin b) K
+                      (@DivisionSemiring.toSemiring.{u_1} K
+                        (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+                      (Fin.fintype b) (instDecidableEqFin b))))))
+            C (@Fin.val b j))))
+def Quantum.shortPair.{u_1} : {K : Type u_1} →
+  [inst : Field.{u_1} K] →
+    {N : Nat} →
+      Matrix.{0, 0, u_1} (Fin N) (Fin N)
+          (@Polynomial.{u_1} K
+            (@DivisionSemiring.toSemiring.{u_1} K
+              (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))) →
+        Nat → Prop :=
+fun {K} [inst : Field.{u_1} K] {N} H B =>
+  ∃ u v r s,
+    And
+      (@Ne.{u_1 + 1}
+        (Fin N →
+          @Polynomial.{u_1} K
+            (@DivisionSemiring.toSemiring.{u_1} K
+              (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+        u
+        (@OfNat.ofNat.{u_1}
+          (Fin N →
+            @Polynomial.{u_1} K
+              (@DivisionSemiring.toSemiring.{u_1} K
+                (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+          (nat_lit 0)
+          (@Zero.toOfNat0.{u_1}
+            (Fin N →
+              @Polynomial.{u_1} K
+                (@DivisionSemiring.toSemiring.{u_1} K
+                  (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+            (@Pi.instZero.{0, u_1} (Fin N)
+              (fun a =>
+                @Polynomial.{u_1} K
+                  (@DivisionSemiring.toSemiring.{u_1} K
+                    (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+              fun i =>
+              @Polynomial.instZero.{u_1} K
+                (@DivisionSemiring.toSemiring.{u_1} K
+                  (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))))
+      (And
+        (@Ne.{u_1 + 1}
+          (Fin N →
+            @Polynomial.{u_1} K
+              (@DivisionSemiring.toSemiring.{u_1} K
+                (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+          v
+          (@OfNat.ofNat.{u_1}
+            (Fin N →
+              @Polynomial.{u_1} K
+                (@DivisionSemiring.toSemiring.{u_1} K
+                  (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+            (nat_lit 0)
+            (@Zero.toOfNat0.{u_1}
+              (Fin N →
+                @Polynomial.{u_1} K
+                  (@DivisionSemiring.toSemiring.{u_1} K
+                    (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+              (@Pi.instZero.{0, u_1} (Fin N)
+                (fun a =>
+                  @Polynomial.{u_1} K
+                    (@DivisionSemiring.toSemiring.{u_1} K
+                      (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                fun i =>
+                @Polynomial.instZero.{u_1} K
+                  (@DivisionSemiring.toSemiring.{u_1} K
+                    (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))))
+        (And
+          (@Eq.{u_1 + 1}
+            (Fin N →
+              @Polynomial.{u_1} K
+                (@DivisionSemiring.toSemiring.{u_1} K
+                  (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+            (@Matrix.mulVec.{u_1, 0, 0} (Fin N) (Fin N)
+              (@Polynomial.{u_1} K
+                (@DivisionSemiring.toSemiring.{u_1} K
+                  (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+              (@NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring.{u_1}
+                (@Polynomial.{u_1} K
+                  (@DivisionSemiring.toSemiring.{u_1} K
+                    (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                (@NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing.{u_1}
+                  (@Polynomial.{u_1} K
+                    (@DivisionSemiring.toSemiring.{u_1} K
+                      (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                  (@NonUnitalCommRing.toNonUnitalNonAssocCommRing.{u_1}
+                    (@Polynomial.{u_1} K
+                      (@DivisionSemiring.toSemiring.{u_1} K
+                        (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                    (@CommRing.toNonUnitalCommRing.{u_1}
+                      (@Polynomial.{u_1} K
+                        (@DivisionSemiring.toSemiring.{u_1} K
+                          (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                      (@Polynomial.commRing.{u_1} K (@Field.toCommRing.{u_1} K inst))))))
+              (Fin.fintype N) H u)
+            (@OfNat.ofNat.{u_1}
+              (Fin N →
+                @Polynomial.{u_1} K
+                  (@DivisionSemiring.toSemiring.{u_1} K
+                    (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+              (nat_lit 0)
+              (@Zero.toOfNat0.{u_1}
+                (Fin N →
+                  @Polynomial.{u_1} K
+                    (@DivisionSemiring.toSemiring.{u_1} K
+                      (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                (@Pi.instZero.{0, u_1} (Fin N)
+                  (fun a =>
+                    @Polynomial.{u_1} K
+                      (@DivisionSemiring.toSemiring.{u_1} K
+                        (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                  fun i =>
+                  @Polynomial.instZero.{u_1} K
+                    (@DivisionSemiring.toSemiring.{u_1} K
+                      (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))))
+          (And
+            (@Eq.{u_1 + 1}
+              (Fin N →
+                @Polynomial.{u_1} K
+                  (@DivisionSemiring.toSemiring.{u_1} K
+                    (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+              (@Matrix.vecMul.{u_1, 0, 0} (Fin N) (Fin N)
+                (@Polynomial.{u_1} K
+                  (@DivisionSemiring.toSemiring.{u_1} K
+                    (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                (@NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring.{u_1}
+                  (@Polynomial.{u_1} K
+                    (@DivisionSemiring.toSemiring.{u_1} K
+                      (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                  (@NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing.{u_1}
+                    (@Polynomial.{u_1} K
+                      (@DivisionSemiring.toSemiring.{u_1} K
+                        (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                    (@NonUnitalCommRing.toNonUnitalNonAssocCommRing.{u_1}
+                      (@Polynomial.{u_1} K
+                        (@DivisionSemiring.toSemiring.{u_1} K
+                          (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                      (@CommRing.toNonUnitalCommRing.{u_1}
+                        (@Polynomial.{u_1} K
+                          (@DivisionSemiring.toSemiring.{u_1} K
+                            (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                        (@Polynomial.commRing.{u_1} K (@Field.toCommRing.{u_1} K inst))))))
+                (Fin.fintype N) v H)
+              (@OfNat.ofNat.{u_1}
+                (Fin N →
+                  @Polynomial.{u_1} K
+                    (@DivisionSemiring.toSemiring.{u_1} K
+                      (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                (nat_lit 0)
+                (@Zero.toOfNat0.{u_1}
+                  (Fin N →
+                    @Polynomial.{u_1} K
+                      (@DivisionSemiring.toSemiring.{u_1} K
+                        (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                  (@Pi.instZero.{0, u_1} (Fin N)
+                    (fun a =>
+                      @Polynomial.{u_1} K
+                        (@DivisionSemiring.toSemiring.{u_1} K
+                          (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                    fun i =>
+                    @Polynomial.instZero.{u_1} K
+                      (@DivisionSemiring.toSemiring.{u_1} K
+                        (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))))))
+            (And
+              (∀ (i : Fin N),
+                @LE.le.{0} Nat instLENat
+                  (@Polynomial.natDegree.{u_1} K
+                    (@DivisionSemiring.toSemiring.{u_1} K
+                      (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+                    (u i))
+                  r)
+              (And
+                (∀ (i : Fin N),
+                  @LE.le.{0} Nat instLENat
+                    (@Polynomial.natDegree.{u_1} K
+                      (@DivisionSemiring.toSemiring.{u_1} K
+                        (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+                      (v i))
+                    s)
+                (@LE.le.{0} Nat instLENat (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) r s) B))))))
+def Quantum.minorBound.{u_1} : {K : Type u_1} →
+  [inst : Field.{u_1} K] →
+    {N : Nat} →
+      Matrix.{0, 0, u_1} (Fin N) (Fin N)
+          (@Polynomial.{u_1} K
+            (@DivisionSemiring.toSemiring.{u_1} K
+              (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))) →
+        Nat → Nat → Prop :=
+fun {K} [inst : Field.{u_1} K] {N} H d B =>
+  ∀ (i j : Function.Embedding.{1, 1} (Fin d) (Fin N)),
+    @LE.le.{0} Nat instLENat
+      (@Polynomial.natDegree.{u_1} K
+        (@DivisionSemiring.toSemiring.{u_1} K (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+        (@Matrix.det.{u_1, 0} (Fin d) (instDecidableEqFin d) (Fin.fintype d)
+          (@Polynomial.{u_1} K
+            (@DivisionSemiring.toSemiring.{u_1} K
+              (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+          (@Polynomial.commRing.{u_1} K (@Field.toCommRing.{u_1} K inst))
+          (@Matrix.submatrix.{u_1, 0, 0, 0, 0} (Fin d) (Fin N) (Fin N) (Fin d)
+            (@Polynomial.{u_1} K
+              (@DivisionSemiring.toSemiring.{u_1} K
+                (@Semifield.toDivisionSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+            H
+            (@DFunLike.coe.{1, 1, 1} (Function.Embedding.{1, 1} (Fin d) (Fin N)) (Fin d) (fun x => Fin N)
+              (@Function.instFunLikeEmbedding.{1, 1} (Fin d) (Fin N)) i)
+            (@DFunLike.coe.{1, 1, 1} (Function.Embedding.{1, 1} (Fin d) (Fin N)) (Fin d) (fun x => Fin N)
+              (@Function.instFunLikeEmbedding.{1, 1} (Fin d) (Fin N)) j))))
+      B

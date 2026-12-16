@@ -1,0 +1,4 @@
+13824 gates; 181370880 initial nonzero labels including both parities
+4 layers: 13824 gates with a noncommuting pair. Placements (silent, commuting-only, noncommuting): 323712 63360 27648
+5 layers: 0 gates with a noncommuting pair. Placements (silent, commuting-only, noncommuting): 437760 32256 0
+6 layers: 0 gates with a noncommuting pair. Placements (silent, commuting-only, noncommuting): 502272 23040 0

@@ -1,0 +1,64 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Frozen source hashes and proof-source scan passed.
+✔ [1978/2007] Built Quantum.Defs (2.0s)
+✔ [1979/2007] Built Quantum.Edges (2.3s)
+✔ [1980/2007] Built Quantum.Observe (2.3s)
+✔ [1981/2007] Built Quantum.Pivot (2.6s)
+✔ [1982/2007] Built Quantum.Border (1.0s)
+✔ [1983/2007] Built Quantum.Boundary (2.5s)
+✔ [1984/2007] Built Quantum.Factors (2.8s)
+✔ [1985/2007] Built Quantum.Predecessor (2.6s)
+✔ [1986/2007] Built Quantum.Witness (3.2s)
+✔ [1987/2007] Built Quantum.Minors (2.4s)
+✔ [1988/2007] Built Quantum.Degree (2.4s)
+✔ [1989/2007] Built Quantum.Frame (1.0s)
+✔ [1990/2007] Built Quantum.Examples (6.3s)
+✔ [1991/2007] Built Quantum.Chain (1.8s)
+✔ [1992/2007] Built Quantum.Slot (1.0s)
+✔ [1993/2007] Built Quantum.Brickwork (2.1s)
+✔ [1994/2007] Built Quantum.Speed (2.5s)
+✔ [1995/2007] Built Quantum.Reciprocal (2.6s)
+✔ [1996/2007] Built Quantum.Projection (2.1s)
+✔ [1997/2007] Built Quantum.Pack (2.3s)
+✔ [1998/2007] Built Quantum.Short (2.2s)
+✔ [1999/2007] Built Quantum.Split (2.4s)
+✔ [2000/2007] Built Quantum.Width (2.5s)
+✔ [2001/2007] Built Quantum.Motion (2.9s)
+✔ [2002/2007] Built Quantum.Spatial (2.5s)
+✔ [2003/2007] Built Quantum.Physical (2.2s)
+✔ [2004/2007] Built Quantum.Qutrit (2.4s)
+✔ [2005/2007] Built Quantum.Phases (2.4s)
+✔ [2006/2007] Built Quantum (1.7s)
+Build completed successfully (2007 jobs).
+125 theorem audits and explicit type comparisons passed.
+replaying Quantum with --fresh
+Root and all imports replayed into an empty kernel environment.
+replaying Quantum.Border
+replaying Quantum.Boundary
+replaying Quantum.Brickwork
+replaying Quantum.Chain
+replaying Quantum.Defs
+replaying Quantum.Degree
+replaying Quantum.Edges
+replaying Quantum.Examples
+replaying Quantum.Factors
+replaying Quantum.Frame
+replaying Quantum.Minors
+replaying Quantum.Motion
+replaying Quantum.Observe
+replaying Quantum.Pack
+replaying Quantum.Phases
+replaying Quantum.Physical
+replaying Quantum.Pivot
+replaying Quantum.Predecessor
+replaying Quantum.Projection
+replaying Quantum.Qutrit
+replaying Quantum.Reciprocal
+replaying Quantum.Short
+replaying Quantum.Slot
+replaying Quantum.Spatial
+replaying Quantum.Speed
+replaying Quantum.Split
+replaying Quantum.Width
+replaying Quantum.Witness
+All project proof modules replayed.

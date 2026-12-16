@@ -1,0 +1,6 @@
+Class, left/right triple dimensions, no soliton, number of marked forms
+((0, 1), (0, 0), True) 8
+((1, 2), (2, 0), False) 4
+((2, 1), (3, 0), False) 16
+All 28 direct gap tests and four-leg maps passed.
+All reflected maps passed. All 8 soliton-free marked cases passed the t=3 and t=4 channel tests.

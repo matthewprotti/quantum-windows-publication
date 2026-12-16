@@ -1,0 +1,5 @@
+Symplectic maps 51840 perfect maps 13824 left/right dimensions [((0, 0), 8640), ((0, 1), 2304), ((1, 0), 2304), ((2, 2), 576)]
+six (width-3 dim, period gcd) per edge [(0, [1]), (0, [1])]
+long (width-3 dim, period gcd) per edge [(0, [1, 1, 1]), (0, [1])]
+Long pattern passed 12 translations. No triple in either direction.
+p5 (width-3 dim, period gcd) per edge [(0, [1]), (0, [1])]

@@ -1,0 +1,392 @@
+def Quantum.Frame.PhysicalBound.{u_1} : {K : Type u_1} →
+  [Field K] →
+    {m : Nat} →
+      Gate K
+          (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+            m) →
+        Gate K
+            (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+              m) →
+          Nat →
+            Int →
+              Chain K
+                  (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+                    (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) m) →
+                Prop :=
+fun {K} [inst : Field K] {m} R J k j q =>
+  @CellForm K inst
+      (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) m)
+      J →
+    @Eq
+        (Matrix
+          (Slot
+            (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+              m))
+          (Slot
+            (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+              m))
+          K)
+        (@HMul.hMul
+          (Matrix
+            (Slot
+              (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+                (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) m))
+            (Slot
+              (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+                (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) m))
+            K)
+          (Gate K
+            (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+              m))
+          (Matrix
+            (Slot
+              (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+                (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) m))
+            (Slot
+              (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+                (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) m))
+            K)
+          (@Matrix.instHMulOfFintypeOfMulOfAddCommMonoid
+            (Slot
+              (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+                (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) m))
+            (Slot
+              (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+                (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) m))
+            (Slot
+              (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+                (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) m))
+            K
+            (Fin.fintype
+              (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat)
+                (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+                  (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) m)
+                (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+                  (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) m)))
+            (@Distrib.toMul K
+              (@instDistribOfSemiring K
+                (@DivisionSemiring.toSemiring K (@Semifield.toDivisionSemiring K (@Field.toSemifield K inst)))))
+            (@Semiring.toAddCommMonoid K
+              (@DivisionSemiring.toSemiring K (@Semifield.toDivisionSemiring K (@Field.toSemifield K inst)))))
+          (@HMul.hMul
+            (Matrix
+              (Slot
+                (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+                  (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) m))
+              (Slot
+                (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+                  (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) m))
+              K)
+            (Gate K
+              (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+                (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) m))
+            (Matrix
+              (Slot
+                (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+                  (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) m))
+              (Slot
+                (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+                  (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) m))
+              K)
+            (@Matrix.instHMulOfFintypeOfMulOfAddCommMonoid
+              (Slot
+                (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+                  (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) m))
+              (Slot
+                (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+                  (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) m))
+              (Slot
+                (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+                  (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) m))
+              K
+              (Fin.fintype
+                (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat)
+                  (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+                    (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) m)
+                  (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+                    (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) m)))
+              (@Distrib.toMul K
+                (@instDistribOfSemiring K
+                  (@DivisionSemiring.toSemiring K (@Semifield.toDivisionSemiring K (@Field.toSemifield K inst)))))
+              (@Semiring.toAddCommMonoid K
+                (@DivisionSemiring.toSemiring K (@Semifield.toDivisionSemiring K (@Field.toSemifield K inst)))))
+            (@Matrix.transpose
+              (Slot
+                (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+                  (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) m))
+              (Slot
+                (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+                  (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) m))
+              K R)
+            J)
+          R)
+        J →
+      @Perfect K inst
+          (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+            m)
+          R →
+        @LT.lt Nat instLTNat (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) k →
+          @Ne
+              (Chain K
+                (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+                  (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) m))
+              q
+              (@OfNat.ofNat
+                (Chain K
+                  (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+                    (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) m))
+                (nat_lit 0)
+                (@Zero.toOfNat0
+                  (Chain K
+                    (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+                      (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) m))
+                  (@Pi.instZero Int
+                    (fun a =>
+                      Fin
+                          (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+                            (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) m) →
+                        K)
+                    fun i =>
+                    @Pi.instZero
+                      (Fin
+                        (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+                          (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) m))
+                      (fun a => K) fun i =>
+                      @MulZeroClass.toZero K
+                        (@instMulZeroClassOfSemiring K
+                          (@DivisionSemiring.toSemiring K
+                            (@Semifield.toDivisionSemiring K (@Field.toSemifield K inst))))))) →
+            @Bounded K inst
+                (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+                  (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) m)
+                q →
+              @physicalReturn K inst
+                  (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+                    (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) m)
+                  R k j q →
+                And (@Eq Int (@abs Int instLatticeInt Int.instAddGroup j) (@Nat.cast Int instNatCastInt k))
+                  (∃ r,
+                    And
+                      (@Ne
+                        (Chain K
+                          (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+                            (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) m))
+                        r
+                        (@OfNat.ofNat
+                          (Chain K
+                            (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+                              (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) m))
+                          (nat_lit 0)
+                          (@Zero.toOfNat0
+                            (Chain K
+                              (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+                                (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) m))
+                            (@Pi.instZero Int
+                              (fun a =>
+                                Fin
+                                    (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+                                      (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) m) →
+                                  K)
+                              fun i =>
+                              @Pi.instZero
+                                (Fin
+                                  (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+                                    (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) m))
+                                (fun a => K) fun i =>
+                                @MulZeroClass.toZero K
+                                  (@instMulZeroClassOfSemiring K
+                                    (@DivisionSemiring.toSemiring K
+                                      (@Semifield.toDivisionSemiring K (@Field.toSemifield K inst))))))))
+                      (And
+                        (@Within K inst
+                          (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+                            (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) m)
+                          (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat)
+                            (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+                              (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) m)
+                            (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                          r)
+                        (@physicalReturn K inst
+                          (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+                            (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) m)
+                          R k j r)))
+def Quantum.Frame.Perfect.{u_1} : {K : Type u_1} → [Field K] → {b : Nat} → Gate K b → Prop :=
+fun {K} [inst : Field K] {b} R =>
+  ∀ (x y : Fin b → K),
+    Or
+        (And
+          (@Eq (Fin b → K) x
+            (@OfNat.ofNat (Fin b → K) (nat_lit 0)
+              (@Zero.toOfNat0 (Fin b → K)
+                (@Pi.instZero (Fin b) (fun a => K) fun i =>
+                  @MulZeroClass.toZero K
+                    (@instMulZeroClassOfSemiring K
+                      (@DivisionSemiring.toSemiring K
+                        (@Semifield.toDivisionSemiring K (@Field.toSemifield K inst))))))))
+          (@Ne (Fin b → K) y
+            (@OfNat.ofNat (Fin b → K) (nat_lit 0)
+              (@Zero.toOfNat0 (Fin b → K)
+                (@Pi.instZero (Fin b) (fun a => K) fun i =>
+                  @MulZeroClass.toZero K
+                    (@instMulZeroClassOfSemiring K
+                      (@DivisionSemiring.toSemiring K
+                        (@Semifield.toDivisionSemiring K (@Field.toSemifield K inst)))))))))
+        (And
+          (@Eq (Fin b → K) y
+            (@OfNat.ofNat (Fin b → K) (nat_lit 0)
+              (@Zero.toOfNat0 (Fin b → K)
+                (@Pi.instZero (Fin b) (fun a => K) fun i =>
+                  @MulZeroClass.toZero K
+                    (@instMulZeroClassOfSemiring K
+                      (@DivisionSemiring.toSemiring K
+                        (@Semifield.toDivisionSemiring K (@Field.toSemifield K inst))))))))
+          (@Ne (Fin b → K) x
+            (@OfNat.ofNat (Fin b → K) (nat_lit 0)
+              (@Zero.toOfNat0 (Fin b → K)
+                (@Pi.instZero (Fin b) (fun a => K) fun i =>
+                  @MulZeroClass.toZero K
+                    (@instMulZeroClassOfSemiring K
+                      (@DivisionSemiring.toSemiring K
+                        (@Semifield.toDivisionSemiring K (@Field.toSemifield K inst))))))))) →
+      And
+        (@Ne (Fin b → K)
+          (fun i =>
+            @Matrix.mulVec (Slot b) (Slot b) K
+              (@NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring K
+                (@NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing K
+                  (@NonUnitalCommRing.toNonUnitalNonAssocCommRing K
+                    (@CommRing.toNonUnitalCommRing K (@Field.toCommRing K inst)))))
+              (Fin.fintype (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) b b)) R (@Fin.append b b K x y)
+              (@Fin.castAdd b b i))
+          (@OfNat.ofNat (Fin b → K) (nat_lit 0)
+            (@Zero.toOfNat0 (Fin b → K)
+              (@Pi.instZero (Fin b) (fun i => K) fun i =>
+                @MulZeroClass.toZero K
+                  (@instMulZeroClassOfSemiring K
+                    (@DivisionSemiring.toSemiring K (@Semifield.toDivisionSemiring K (@Field.toSemifield K inst))))))))
+        (@Ne (Fin b → K)
+          (fun i =>
+            @Matrix.mulVec (Slot b) (Slot b) K
+              (@NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring K
+                (@NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing K
+                  (@NonUnitalCommRing.toNonUnitalNonAssocCommRing K
+                    (@CommRing.toNonUnitalCommRing K (@Field.toCommRing K inst)))))
+              (Fin.fintype (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) b b)) R (@Fin.append b b K x y)
+              (@Fin.natAdd b b i))
+          (@OfNat.ofNat (Fin b → K) (nat_lit 0)
+            (@Zero.toOfNat0 (Fin b → K)
+              (@Pi.instZero (Fin b) (fun i => K) fun i =>
+                @MulZeroClass.toZero K
+                  (@instMulZeroClassOfSemiring K
+                    (@DivisionSemiring.toSemiring K (@Semifield.toDivisionSemiring K (@Field.toSemifield K inst))))))))
+def Quantum.Frame.CellForm.{u_1} : {K : Type u_1} → [Field K] → {b : Nat} → Gate K b → Prop :=
+fun {K} [inst : Field K] {b} J =>
+  And
+    (@Eq (Matrix (Slot b) (Slot b) K)
+      (@HMul.hMul (Gate K b) (Gate K b) (Matrix (Slot b) (Slot b) K)
+        (@Matrix.instHMulOfFintypeOfMulOfAddCommMonoid (Slot b) (Slot b) (Slot b) K
+          (Fin.fintype (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) b b))
+          (@Distrib.toMul K
+            (@instDistribOfSemiring K
+              (@DivisionSemiring.toSemiring K (@Semifield.toDivisionSemiring K (@Field.toSemifield K inst)))))
+          (@Semiring.toAddCommMonoid K
+            (@DivisionSemiring.toSemiring K (@Semifield.toDivisionSemiring K (@Field.toSemifield K inst)))))
+        J J)
+      (@Neg.neg (Gate K b)
+        (@Matrix.neg (Slot b) (Slot b) K
+          (@NegZeroClass.toNeg K
+            (@SubNegZeroMonoid.toNegZeroClass K
+              (@SubtractionMonoid.toSubNegZeroMonoid K
+                (@SubtractionCommMonoid.toSubtractionMonoid K
+                  (@AddCommGroup.toDivisionAddCommMonoid K
+                    (@Ring.toAddCommGroup K (@DivisionRing.toRing K (@Field.toDivisionRing K inst)))))))))
+        (@OfNat.ofNat (Gate K b) (nat_lit 1)
+          (@One.toOfNat1 (Gate K b)
+            (@Matrix.one (Slot b) K (instDecidableEqFin (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) b b))
+              (@MulZeroClass.toZero K
+                (@instMulZeroClassOfSemiring K
+                  (@DivisionSemiring.toSemiring K (@Semifield.toDivisionSemiring K (@Field.toSemifield K inst)))))
+              (@AddMonoidWithOne.toOne K
+                (@AddGroupWithOne.toAddMonoidWithOne K
+                  (@Ring.toAddGroupWithOne K (@DivisionRing.toRing K (@Field.toDivisionRing K inst))))))))))
+    (And (@Eq (Gate K b) (@reflected K b J) J)
+      (∀ (i j : Slot b),
+        @Ne Nat (@side b i) (@side b j) →
+          @Eq K (J i j)
+            (@OfNat.ofNat K (nat_lit 0)
+              (@Zero.toOfNat0 K
+                (@MulZeroClass.toZero K
+                  (@instMulZeroClassOfSemiring K
+                    (@DivisionSemiring.toSemiring K (@Semifield.toDivisionSemiring K (@Field.toSemifield K inst)))))))))
+def Quantum.Frame.physicalReturn.{u_1} : {K : Type u_1} →
+  [Field K] → {b : Nat} → Gate K b → Nat → Int → Chain K b → Prop :=
+fun {K} [inst : Field K] {b} R k j q =>
+  ∀ (z : Int),
+    @Eq (Fin b → K)
+      (@evolve K inst b R q
+        (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) k)
+        z)
+      (q
+        (@HSub.hSub Int Int Int (@instHSub Int Int.instSub) z
+          (@HMul.hMul Int Int Int (@instHMul Int Int.instMul) (@OfNat.ofNat Int (nat_lit 2) (@instOfNat (nat_lit 2)))
+            j)))
+def Quantum.Frame.physicalLayer.{u_1} : {K : Type u_1} →
+  [Field K] → {b : Nat} → Gate K b → Nat → Chain K b → Chain K b :=
+fun {K} [inst : Field K] {b} R n q z i =>
+  @ite K
+    (@Eq Int
+      (@HMod.hMod Int Int Int (@instHMod Int Int.instMod)
+        (@HAdd.hAdd Int Int Int (@instHAdd Int Int.instAdd) z (@Nat.cast Int instNatCastInt n))
+        (@OfNat.ofNat Int (nat_lit 2) (@instOfNat (nat_lit 2))))
+      (@OfNat.ofNat Int (nat_lit 0) (@instOfNat (nat_lit 0))))
+    ((@HMod.hMod Int Int Int (@instHMod Int Int.instMod)
+          (@HAdd.hAdd Int Int Int (@instHAdd Int Int.instAdd) z (@Nat.cast Int instNatCastInt n))
+          (@OfNat.ofNat Int (nat_lit 2) (@instOfNat (nat_lit 2)))).instDecidableEq
+      (@OfNat.ofNat Int (nat_lit 0) (@instOfNat (nat_lit 0))))
+    (@Matrix.mulVec (Slot b) (Slot b) K
+      (@NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring K
+        (@NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing K
+          (@NonUnitalCommRing.toNonUnitalNonAssocCommRing K
+            (@CommRing.toNonUnitalCommRing K (@Field.toCommRing K inst)))))
+      (Fin.fintype (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) b b)) R (@bond K b q z) (@Fin.castAdd b b i))
+    (@Matrix.mulVec (Slot b) (Slot b) K
+      (@NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring K
+        (@NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing K
+          (@NonUnitalCommRing.toNonUnitalNonAssocCommRing K
+            (@CommRing.toNonUnitalCommRing K (@Field.toCommRing K inst)))))
+      (Fin.fintype (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) b b)) R
+      (@bond K b q
+        (@HSub.hSub Int Int Int (@instHSub Int Int.instSub) z (@OfNat.ofNat Int (nat_lit 1) (@instOfNat (nat_lit 1)))))
+      (@Fin.natAdd b b i))
+def Quantum.Frame.evolve.{u_1} : {K : Type u_1} → [Field K] → {b : Nat} → Gate K b → Chain K b → Nat → Chain K b :=
+fun {K} [inst : Field K] {b} R q x => @Nat.brecOn (fun x => Chain K b) x (@evolve._f K inst b R q)
+def Quantum.Frame.bond.{u_1} : {K : Type u_1} → {b : Nat} → Chain K b → Int → Slot b → K :=
+fun {K} {b} q z =>
+  @Fin.append b b K (q z)
+    (q (@HAdd.hAdd Int Int Int (@instHAdd Int Int.instAdd) z (@OfNat.ofNat Int (nat_lit 1) (@instOfNat (nat_lit 1)))))
+def Quantum.Frame.Bounded.{u_1} : {K : Type u_1} → [Field K] → {b : Nat} → Chain K b → Prop :=
+fun {K} [inst : Field K] {b} q =>
+  ∃ a z,
+    ∀ (i : Int),
+      @Ne (Fin b → K) (q i)
+          (@OfNat.ofNat (Fin b → K) (nat_lit 0)
+            (@Zero.toOfNat0 (Fin b → K)
+              (@Pi.instZero (Fin b) (fun a => K) fun i =>
+                @MulZeroClass.toZero K
+                  (@instMulZeroClassOfSemiring K
+                    (@DivisionSemiring.toSemiring K (@Semifield.toDivisionSemiring K (@Field.toSemifield K inst))))))) →
+        And (@LE.le Int Int.instLEInt a i) (@LE.le Int Int.instLEInt i z)
+def Quantum.Frame.Within.{u_1} : {K : Type u_1} → [Field K] → {b : Nat} → Nat → Chain K b → Prop :=
+fun {K} [inst : Field K] {b} w q =>
+  ∃ a,
+    ∀ (i : Int),
+      @Ne (Fin b → K) (q i)
+          (@OfNat.ofNat (Fin b → K) (nat_lit 0)
+            (@Zero.toOfNat0 (Fin b → K)
+              (@Pi.instZero (Fin b) (fun a => K) fun i =>
+                @MulZeroClass.toZero K
+                  (@instMulZeroClassOfSemiring K
+                    (@DivisionSemiring.toSemiring K (@Semifield.toDivisionSemiring K (@Field.toSemifield K inst))))))) →
+        And (@LE.le Int Int.instLEInt a i)
+          (@LT.lt Int Int.instLTInt i
+            (@HAdd.hAdd Int Int Int (@instHAdd Int Int.instAdd) a (@Nat.cast Int instNatCastInt w)))

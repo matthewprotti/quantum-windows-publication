@@ -1,0 +1,12 @@
+Integer symplectic, four block determinants, six layers and pairing 48 passed.
+frame 0 constant and leading z coefficients times 4, low to high [0, 0, 0, 0, 16, 0, 25, 0, 4] [4, 0, 25, 0, 16, 0, 0, 0, 0]
+frame 1 constant and leading z coefficients times 4, low to high [0, 0, 0, 0, 16, 0, 0, 0, 4] [4, 0, 0, 0, 16, 0, 0, 0, 0]
+p 3 gap nullities [8, 4, 1, 1, 1, 1, 0] start [1, 1, 2, 1, 1, 0, 0, 2, 1, 2, 0, 1]
+p 3 t3,t4 x two initial parities, dims and quantum flags ([1, 0, 2, 0], [0, 0, 1, 0])
+p=5 pair at 1..4 -> 6..9 passed. Pairing 4 on both sides.
+p 5 gap nullities [8, 4, 1, 1, 1, 1, 0] start [2, 1, 4, 4, 4, 2, 1, 1, 3, 2, 3, 1]
+p 5 t3,t4 x two initial parities, dims and quantum flags ([1, 0, 2, 0], [0, 0, 1, 0])
+p 7 t3,t4 x two initial parities, dims and quantum flags ([1, 0, 2, 0], [0, 0, 1, 0])
+p 11 t3,t4 x two initial parities, dims and quantum flags ([1, 0, 2, 0], [0, 0, 1, 0])
+p 13 t3,t4 x two initial parities, dims and quantum flags ([1, 0, 2, 0], [0, 0, 1, 0])
+54 odd prime checks through 257 including local redress and both spectrum edges.

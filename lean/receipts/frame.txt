@@ -1,0 +1,465 @@
+def Quantum.Frame.OrientedBound.{u_1} : {K : Type u_1} →
+  [inst : Field K] →
+    {m : Nat} →
+      Gate K
+          (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+            m) →
+        Gate K
+            (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+              m) →
+          Nat →
+            Nat →
+              @Word K inst
+                  (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+                    (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) m) →
+                Prop :=
+fun {K} [inst : Field K] {m} S J k t v =>
+  @LT.lt Nat instLTNat (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) k →
+    @Ne
+        (@Word K inst
+          (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+            m))
+        v
+        (@OfNat.ofNat
+          (@Word K inst
+            (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+              m))
+          (nat_lit 0)
+          (@Zero.toOfNat0
+            (@Word K inst
+              (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+                (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) m))
+            (@Pi.instZero
+              (Slot
+                (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+                  (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) m))
+              (fun a =>
+                @Polynomial K
+                  (@DivisionSemiring.toSemiring K (@Semifield.toDivisionSemiring K (@Field.toSemifield K inst))))
+              fun i =>
+              @Polynomial.instZero K
+                (@DivisionSemiring.toSemiring K (@Semifield.toDivisionSemiring K (@Field.toSemifield K inst)))))) →
+      @Compatible K inst
+          (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+            m)
+          S J →
+        @Lower K inst
+            (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+              m)
+            S →
+          @Travels K inst
+              (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+                (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) m)
+              S k t v →
+            And (@Eq Nat t k)
+              (∃ q,
+                And
+                  (@Ne
+                    (@Word K inst
+                      (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+                        (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) m))
+                    q
+                    (@OfNat.ofNat
+                      (@Word K inst
+                        (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+                          (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) m))
+                      (nat_lit 0)
+                      (@Zero.toOfNat0
+                        (@Word K inst
+                          (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+                            (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) m))
+                        (@Pi.instZero
+                          (Slot
+                            (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+                              (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) m))
+                          (fun a =>
+                            @Polynomial K
+                              (@DivisionSemiring.toSemiring K
+                                (@Semifield.toDivisionSemiring K (@Field.toSemifield K inst))))
+                          fun i =>
+                          @Polynomial.instZero K
+                            (@DivisionSemiring.toSemiring K
+                              (@Semifield.toDivisionSemiring K (@Field.toSemifield K inst)))))))
+                  (And
+                    (@Fits K inst
+                      (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+                        (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) m)
+                      m q)
+                    (@Eq
+                      (Slot
+                          (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+                            (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) m) →
+                        @Polynomial K
+                          (@DivisionSemiring.toSemiring K
+                            (@Semifield.toDivisionSemiring K (@Field.toSemifield K inst))))
+                      (@Matrix.mulVec
+                        (Slot
+                          (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+                            (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) m))
+                        (Slot
+                          (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+                            (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) m))
+                        (@Polynomial K
+                          (@DivisionSemiring.toSemiring K
+                            (@Semifield.toDivisionSemiring K (@Field.toSemifield K inst))))
+                        (@NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring
+                          (@Polynomial K
+                            (@DivisionSemiring.toSemiring K
+                              (@Semifield.toDivisionSemiring K (@Field.toSemifield K inst))))
+                          (@NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing
+                            (@Polynomial K
+                              (@DivisionSemiring.toSemiring K
+                                (@Semifield.toDivisionSemiring K (@Field.toSemifield K inst))))
+                            (@NonUnitalCommRing.toNonUnitalNonAssocCommRing
+                              (@Polynomial K
+                                (@DivisionSemiring.toSemiring K
+                                  (@Semifield.toDivisionSemiring K (@Field.toSemifield K inst))))
+                              (@CommRing.toNonUnitalCommRing
+                                (@Polynomial K
+                                  (@DivisionSemiring.toSemiring K
+                                    (@Semifield.toDivisionSemiring K (@Field.toSemifield K inst))))
+                                (@Polynomial.commRing K (@Field.toCommRing K inst))))))
+                        (Fin.fintype
+                          (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat)
+                            (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+                              (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) m)
+                            (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+                              (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) m)))
+                        (@HPow.hPow
+                          (Gate
+                            (@Polynomial K
+                              (@DivisionSemiring.toSemiring K
+                                (@Semifield.toDivisionSemiring K (@Field.toSemifield K inst))))
+                            (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+                              (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) m))
+                          Nat
+                          (Gate
+                            (@Polynomial K
+                              (@DivisionSemiring.toSemiring K
+                                (@Semifield.toDivisionSemiring K (@Field.toSemifield K inst))))
+                            (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+                              (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) m))
+                          (@instHPow
+                            (Gate
+                              (@Polynomial K
+                                (@DivisionSemiring.toSemiring K
+                                  (@Semifield.toDivisionSemiring K (@Field.toSemifield K inst))))
+                              (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+                                (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) m))
+                            Nat
+                            (@NPow.toPow
+                              (Gate
+                                (@Polynomial K
+                                  (@DivisionSemiring.toSemiring K
+                                    (@Semifield.toDivisionSemiring K (@Field.toSemifield K inst))))
+                                (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+                                  (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) m))
+                              (@Monoid.toNPow
+                                (Gate
+                                  (@Polynomial K
+                                    (@DivisionSemiring.toSemiring K
+                                      (@Semifield.toDivisionSemiring K (@Field.toSemifield K inst))))
+                                  (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+                                    (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) m))
+                                (@Semiring.toMonoid
+                                  (Gate
+                                    (@Polynomial K
+                                      (@DivisionSemiring.toSemiring K
+                                        (@Semifield.toDivisionSemiring K (@Field.toSemifield K inst))))
+                                    (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+                                      (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) m))
+                                  (@Matrix.semiring
+                                    (Slot
+                                      (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+                                        (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) m))
+                                    (@Polynomial K
+                                      (@DivisionSemiring.toSemiring K
+                                        (@Semifield.toDivisionSemiring K (@Field.toSemifield K inst))))
+                                    (@Polynomial.semiring K
+                                      (@DivisionSemiring.toSemiring K
+                                        (@Semifield.toDivisionSemiring K (@Field.toSemifield K inst))))
+                                    (Fin.fintype
+                                      (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat)
+                                        (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+                                          (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) m)
+                                        (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+                                          (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) m)))
+                                    (instDecidableEqFin
+                                      (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat)
+                                        (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+                                          (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) m)
+                                        (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+                                          (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) m))))))))
+                          (@W K inst
+                            (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+                              (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) m)
+                            S)
+                          (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+                            (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) k))
+                        q)
+                      q)))
+def Quantum.Frame.Compatible.{u_1} : {K : Type u_1} → [Field K] → {b : Nat} → Gate K b → Gate K b → Prop :=
+fun {K} [inst : Field K] {b} S J =>
+  And
+    (@IsUnit (Gate K b)
+      (@Semiring.toMonoid (Gate K b)
+        (@Matrix.semiring (Slot b) K
+          (@DivisionSemiring.toSemiring K (@Semifield.toDivisionSemiring K (@Field.toSemifield K inst)))
+          (Fin.fintype (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) b b))
+          (instDecidableEqFin (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) b b))))
+      J)
+    (And
+      (@Eq (Matrix (Slot b) (Slot b) K)
+        (@HMul.hMul (Matrix (Slot b) (Slot b) K) (Matrix (Slot b) (Slot b) K) (Matrix (Slot b) (Slot b) K)
+          (@Matrix.instHMulOfFintypeOfMulOfAddCommMonoid (Slot b) (Slot b) (Slot b) K
+            (Fin.fintype (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) b b))
+            (@Distrib.toMul K
+              (@instDistribOfSemiring K
+                (@DivisionSemiring.toSemiring K (@Semifield.toDivisionSemiring K (@Field.toSemifield K inst)))))
+            (@Semiring.toAddCommMonoid K
+              (@DivisionSemiring.toSemiring K (@Semifield.toDivisionSemiring K (@Field.toSemifield K inst)))))
+          (@HMul.hMul (Gate K b) (Gate K b) (Matrix (Slot b) (Slot b) K)
+            (@Matrix.instHMulOfFintypeOfMulOfAddCommMonoid (Slot b) (Slot b) (Slot b) K
+              (Fin.fintype (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) b b))
+              (@Distrib.toMul K
+                (@instDistribOfSemiring K
+                  (@DivisionSemiring.toSemiring K (@Semifield.toDivisionSemiring K (@Field.toSemifield K inst)))))
+              (@Semiring.toAddCommMonoid K
+                (@DivisionSemiring.toSemiring K (@Semifield.toDivisionSemiring K (@Field.toSemifield K inst)))))
+            S J)
+          (@Matrix.transpose (Slot b) (Slot b) K S))
+        J)
+      (∀ (i j : Slot b),
+        @Ne Nat (@side b i) (@side b j) →
+          @Eq K (J i j)
+            (@OfNat.ofNat K (nat_lit 0)
+              (@Zero.toOfNat0 K
+                (@MulZeroClass.toZero K
+                  (@instMulZeroClassOfSemiring K
+                    (@DivisionSemiring.toSemiring K (@Semifield.toDivisionSemiring K (@Field.toSemifield K inst)))))))))
+def Quantum.Frame.Lower.{u_1} : {K : Type u_1} → [Field K] → {b : Nat} → Gate K b → Prop :=
+fun {K} [inst : Field K] {b} S =>
+  ∀ (x : Slot b → K),
+    (∀ (i : Slot b),
+        @early b i →
+          @Eq K (x i)
+            (@OfNat.ofNat K (nat_lit 0)
+              (@Zero.toOfNat0 K
+                (@MulZeroClass.toZero K
+                  (@instMulZeroClassOfSemiring K
+                    (@DivisionSemiring.toSemiring K
+                      (@Semifield.toDivisionSemiring K (@Field.toSemifield K inst)))))))) →
+      (∀ (i : Slot b),
+          Not (@early b i) →
+            @Eq K
+              (@Matrix.mulVec (Slot b) (Slot b) K
+                (@NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring K
+                  (@NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing K
+                    (@NonUnitalCommRing.toNonUnitalNonAssocCommRing K
+                      (@CommRing.toNonUnitalCommRing K (@Field.toCommRing K inst)))))
+                (Fin.fintype (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) b b)) S x i)
+              (@OfNat.ofNat K (nat_lit 0)
+                (@Zero.toOfNat0 K
+                  (@MulZeroClass.toZero K
+                    (@instMulZeroClassOfSemiring K
+                      (@DivisionSemiring.toSemiring K
+                        (@Semifield.toDivisionSemiring K (@Field.toSemifield K inst)))))))) →
+        @Eq (Slot b → K) x
+          (@OfNat.ofNat (Slot b → K) (nat_lit 0)
+            (@Zero.toOfNat0 (Slot b → K)
+              (@Pi.instZero (Slot b) (fun a => K) fun i =>
+                @MulZeroClass.toZero K
+                  (@instMulZeroClassOfSemiring K
+                    (@DivisionSemiring.toSemiring K (@Semifield.toDivisionSemiring K (@Field.toSemifield K inst)))))))
+def Quantum.Frame.W.{u_1} : {K : Type u_1} →
+  [inst : Field K] →
+    {b : Nat} →
+      Gate K b →
+        Gate
+          (@Polynomial K (@DivisionSemiring.toSemiring K (@Semifield.toDivisionSemiring K (@Field.toSemifield K inst))))
+          b :=
+fun {K} [inst : Field K] {b} S =>
+  @HMul.hMul
+    (Matrix (Slot b) (Slot b)
+      (@Polynomial K (@DivisionSemiring.toSemiring K (@Semifield.toDivisionSemiring K (@Field.toSemifield K inst)))))
+    (Gate (@Polynomial K (@DivisionSemiring.toSemiring K (@Semifield.toDivisionSemiring K (@Field.toSemifield K inst))))
+      b)
+    (Gate (@Polynomial K (@DivisionSemiring.toSemiring K (@Semifield.toDivisionSemiring K (@Field.toSemifield K inst))))
+      b)
+    (@instHMul
+      (Matrix (Slot b) (Slot b)
+        (@Polynomial K (@DivisionSemiring.toSemiring K (@Semifield.toDivisionSemiring K (@Field.toSemifield K inst)))))
+      (@Matrix.instMulOfFintypeOfAddCommMonoid (Slot b)
+        (@Polynomial K (@DivisionSemiring.toSemiring K (@Semifield.toDivisionSemiring K (@Field.toSemifield K inst))))
+        (Fin.fintype (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) b b))
+        (@Polynomial.instMul K
+          (@DivisionSemiring.toSemiring K (@Semifield.toDivisionSemiring K (@Field.toSemifield K inst))))
+        (@Semiring.toAddCommMonoid
+          (@Polynomial K (@DivisionSemiring.toSemiring K (@Semifield.toDivisionSemiring K (@Field.toSemifield K inst))))
+          (@Polynomial.semiring K
+            (@DivisionSemiring.toSemiring K (@Semifield.toDivisionSemiring K (@Field.toSemifield K inst)))))))
+    (@Matrix.diagonal (Slot b)
+      (@Polynomial K (@DivisionSemiring.toSemiring K (@Semifield.toDivisionSemiring K (@Field.toSemifield K inst))))
+      (instDecidableEqFin (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) b b))
+      (@Polynomial.instZero K
+        (@DivisionSemiring.toSemiring K (@Semifield.toDivisionSemiring K (@Field.toSemifield K inst))))
+      (@delay b K inst))
+    (@constMat K inst b S)
+def Quantum.Frame.Travels.{u_1} : {K : Type u_1} →
+  [inst : Field K] → {b : Nat} → Gate K b → Nat → Nat → @Word K inst b → Prop :=
+fun {K} [inst : Field K] {b} S k t v =>
+  @Eq
+    (Slot b →
+      @Polynomial K (@DivisionSemiring.toSemiring K (@Semifield.toDivisionSemiring K (@Field.toSemifield K inst))))
+    (@HSMul.hSMul
+      (@Polynomial K (@DivisionSemiring.toSemiring K (@Semifield.toDivisionSemiring K (@Field.toSemifield K inst))))
+      (Slot b →
+        @Polynomial K (@DivisionSemiring.toSemiring K (@Semifield.toDivisionSemiring K (@Field.toSemifield K inst))))
+      (Slot b →
+        @Polynomial K (@DivisionSemiring.toSemiring K (@Semifield.toDivisionSemiring K (@Field.toSemifield K inst))))
+      (@instHSMul
+        (@Polynomial K (@DivisionSemiring.toSemiring K (@Semifield.toDivisionSemiring K (@Field.toSemifield K inst))))
+        (Slot b →
+          @Polynomial K (@DivisionSemiring.toSemiring K (@Semifield.toDivisionSemiring K (@Field.toSemifield K inst))))
+        (@Function.hasSMul (Slot b)
+          (@Polynomial K (@DivisionSemiring.toSemiring K (@Semifield.toDivisionSemiring K (@Field.toSemifield K inst))))
+          (@Polynomial K (@DivisionSemiring.toSemiring K (@Semifield.toDivisionSemiring K (@Field.toSemifield K inst))))
+          (@instSMulOfMul
+            (@Polynomial K
+              (@DivisionSemiring.toSemiring K (@Semifield.toDivisionSemiring K (@Field.toSemifield K inst))))
+            (@Polynomial.instMul K
+              (@DivisionSemiring.toSemiring K (@Semifield.toDivisionSemiring K (@Field.toSemifield K inst)))))))
+      (@HPow.hPow
+        (@Polynomial K (@DivisionSemiring.toSemiring K (@Semifield.toDivisionSemiring K (@Field.toSemifield K inst))))
+        Nat
+        (@Polynomial K (@DivisionSemiring.toSemiring K (@Semifield.toDivisionSemiring K (@Field.toSemifield K inst))))
+        (@instHPow
+          (@Polynomial K (@DivisionSemiring.toSemiring K (@Semifield.toDivisionSemiring K (@Field.toSemifield K inst))))
+          Nat
+          (@NPow.toPow
+            (@Polynomial K
+              (@DivisionSemiring.toSemiring K (@Semifield.toDivisionSemiring K (@Field.toSemifield K inst))))
+            (@Monoid.toNPow
+              (@Polynomial K
+                (@DivisionSemiring.toSemiring K (@Semifield.toDivisionSemiring K (@Field.toSemifield K inst))))
+              (@Semiring.toMonoid
+                (@Polynomial K
+                  (@DivisionSemiring.toSemiring K (@Semifield.toDivisionSemiring K (@Field.toSemifield K inst))))
+                (@Polynomial.semiring K
+                  (@DivisionSemiring.toSemiring K (@Semifield.toDivisionSemiring K (@Field.toSemifield K inst))))))))
+        (@Polynomial.X K (@DivisionSemiring.toSemiring K (@Semifield.toDivisionSemiring K (@Field.toSemifield K inst))))
+        t)
+      (@Matrix.mulVec (Slot b) (Slot b)
+        (@Polynomial K (@DivisionSemiring.toSemiring K (@Semifield.toDivisionSemiring K (@Field.toSemifield K inst))))
+        (@NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring
+          (@Polynomial K (@DivisionSemiring.toSemiring K (@Semifield.toDivisionSemiring K (@Field.toSemifield K inst))))
+          (@NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing
+            (@Polynomial K
+              (@DivisionSemiring.toSemiring K (@Semifield.toDivisionSemiring K (@Field.toSemifield K inst))))
+            (@NonUnitalCommRing.toNonUnitalNonAssocCommRing
+              (@Polynomial K
+                (@DivisionSemiring.toSemiring K (@Semifield.toDivisionSemiring K (@Field.toSemifield K inst))))
+              (@CommRing.toNonUnitalCommRing
+                (@Polynomial K
+                  (@DivisionSemiring.toSemiring K (@Semifield.toDivisionSemiring K (@Field.toSemifield K inst))))
+                (@Polynomial.commRing K (@Field.toCommRing K inst))))))
+        (Fin.fintype (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) b b))
+        (@HPow.hPow
+          (Gate
+            (@Polynomial K
+              (@DivisionSemiring.toSemiring K (@Semifield.toDivisionSemiring K (@Field.toSemifield K inst))))
+            b)
+          Nat
+          (Gate
+            (@Polynomial K
+              (@DivisionSemiring.toSemiring K (@Semifield.toDivisionSemiring K (@Field.toSemifield K inst))))
+            b)
+          (@instHPow
+            (Gate
+              (@Polynomial K
+                (@DivisionSemiring.toSemiring K (@Semifield.toDivisionSemiring K (@Field.toSemifield K inst))))
+              b)
+            Nat
+            (@NPow.toPow
+              (Gate
+                (@Polynomial K
+                  (@DivisionSemiring.toSemiring K (@Semifield.toDivisionSemiring K (@Field.toSemifield K inst))))
+                b)
+              (@Monoid.toNPow
+                (Gate
+                  (@Polynomial K
+                    (@DivisionSemiring.toSemiring K (@Semifield.toDivisionSemiring K (@Field.toSemifield K inst))))
+                  b)
+                (@Semiring.toMonoid
+                  (Gate
+                    (@Polynomial K
+                      (@DivisionSemiring.toSemiring K (@Semifield.toDivisionSemiring K (@Field.toSemifield K inst))))
+                    b)
+                  (@Matrix.semiring (Slot b)
+                    (@Polynomial K
+                      (@DivisionSemiring.toSemiring K (@Semifield.toDivisionSemiring K (@Field.toSemifield K inst))))
+                    (@Polynomial.semiring K
+                      (@DivisionSemiring.toSemiring K (@Semifield.toDivisionSemiring K (@Field.toSemifield K inst))))
+                    (Fin.fintype (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) b b))
+                    (instDecidableEqFin (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) b b)))))))
+          (@W K inst b S)
+          (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+            k))
+        v))
+    (@HSMul.hSMul
+      (@Polynomial K (@DivisionSemiring.toSemiring K (@Semifield.toDivisionSemiring K (@Field.toSemifield K inst))))
+      (@Word K inst b) (@Word K inst b)
+      (@instHSMul
+        (@Polynomial K (@DivisionSemiring.toSemiring K (@Semifield.toDivisionSemiring K (@Field.toSemifield K inst))))
+        (@Word K inst b)
+        (@Function.hasSMul (Slot b)
+          (@Polynomial K (@DivisionSemiring.toSemiring K (@Semifield.toDivisionSemiring K (@Field.toSemifield K inst))))
+          (@Polynomial K (@DivisionSemiring.toSemiring K (@Semifield.toDivisionSemiring K (@Field.toSemifield K inst))))
+          (@instSMulOfMul
+            (@Polynomial K
+              (@DivisionSemiring.toSemiring K (@Semifield.toDivisionSemiring K (@Field.toSemifield K inst))))
+            (@Polynomial.instMul K
+              (@DivisionSemiring.toSemiring K (@Semifield.toDivisionSemiring K (@Field.toSemifield K inst)))))))
+      (@HPow.hPow
+        (@Polynomial K (@DivisionSemiring.toSemiring K (@Semifield.toDivisionSemiring K (@Field.toSemifield K inst))))
+        Nat
+        (@Polynomial K (@DivisionSemiring.toSemiring K (@Semifield.toDivisionSemiring K (@Field.toSemifield K inst))))
+        (@instHPow
+          (@Polynomial K (@DivisionSemiring.toSemiring K (@Semifield.toDivisionSemiring K (@Field.toSemifield K inst))))
+          Nat
+          (@NPow.toPow
+            (@Polynomial K
+              (@DivisionSemiring.toSemiring K (@Semifield.toDivisionSemiring K (@Field.toSemifield K inst))))
+            (@Monoid.toNPow
+              (@Polynomial K
+                (@DivisionSemiring.toSemiring K (@Semifield.toDivisionSemiring K (@Field.toSemifield K inst))))
+              (@Semiring.toMonoid
+                (@Polynomial K
+                  (@DivisionSemiring.toSemiring K (@Semifield.toDivisionSemiring K (@Field.toSemifield K inst))))
+                (@Polynomial.semiring K
+                  (@DivisionSemiring.toSemiring K (@Semifield.toDivisionSemiring K (@Field.toSemifield K inst))))))))
+        (@Polynomial.X K (@DivisionSemiring.toSemiring K (@Semifield.toDivisionSemiring K (@Field.toSemifield K inst))))
+        k)
+      v)
+def Quantum.Frame.Fits.{u_1} : {K : Type u_1} → [inst : Field K] → {b : Nat} → Nat → @Word K inst b → Prop :=
+fun {K} [inst : Field K] {b} m q =>
+  ∀ (i : Slot b) (j : Nat),
+    @Ne K
+        (@Polynomial.coeff K
+          (@DivisionSemiring.toSemiring K (@Semifield.toDivisionSemiring K (@Field.toSemifield K inst))) (q i) j)
+        (@OfNat.ofNat K (nat_lit 0)
+          (@Zero.toOfNat0 K
+            (@MulZeroClass.toZero K
+              (@instMulZeroClassOfSemiring K
+                (@DivisionSemiring.toSemiring K (@Semifield.toDivisionSemiring K (@Field.toSemifield K inst))))))) →
+      And (@LE.le Nat instLENat (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) (@pos b i j))
+        (@LE.le Nat instLENat (@pos b i j)
+          (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat)
+            (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+              m)
+            (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+def Quantum.Frame.pos : {b : Nat} → Slot b → Nat → Nat :=
+fun {b} i j =>
+  @HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat)
+    (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) j)
+    (@side b i)

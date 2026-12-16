@@ -1,0 +1,15 @@
+Creative Commons Attribution 4.0 International
+SPDX-License-Identifier: CC-BY-4.0
+
+Copyright 2026 Matthew Protti, to the extent applicable.
+The designated manuscript, exposition and original certificate data are prepared
+for public release under Creative Commons Attribution 4.0 International.
+The unmodified legal code is incorporated by reference:
+https://creativecommons.org/licenses/by/4.0/legalcode.en
+Human-readable summary: https://creativecommons.org/licenses/by/4.0/
+
+Attribution: Matthew Protti, Finite-width signals and quantum recovery in perfect
+Clifford circuits, identified manuscript/certificate-package version.
+Retain applicable notices, link the license, and indicate modifications.
+Do not imply author endorsement. See RELEASE_TERMS.md for release status,
+material allocation and exclusions for separately identified third-party works.

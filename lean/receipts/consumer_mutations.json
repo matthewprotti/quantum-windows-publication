@@ -1,0 +1,40 @@
+{
+  "scope": "Only the type of the independently spelled-out consumer changes. A type mismatch is not a mathematical disproof of a modified assertion.",
+  "audit_source_sha256": "e5b6eab2978b8645b831578b085c9d4a316366ae8394291a313d550614a5283a",
+  "trials": {
+    "unchanged": {
+      "exit_code": 0,
+      "interpretation": "consumer accepted"
+    },
+    "remove_one_site": {
+      "before": "2*m+1 : \u2115",
+      "after": "2*m : \u2115",
+      "exit_code": 1,
+      "interpretation": "type mismatch"
+    },
+    "reverse_shift": {
+      "before": "r (z-2*j)",
+      "after": "r (z+2*j)",
+      "exit_code": 1,
+      "interpretation": "type mismatch"
+    },
+    "change_time": {
+      "before": "evolve R r (2*k)",
+      "after": "evolve R r (2*k+1)",
+      "exit_code": 1,
+      "interpretation": "type mismatch"
+    },
+    "allow_an_extra_layer_in_the_hypothesis": {
+      "before": "evolve R q (2*k)",
+      "after": "evolve R q (2*k+1)",
+      "exit_code": 1,
+      "interpretation": "type mismatch"
+    },
+    "weaken_to_a_zero_input": {
+      "before": "(hn : q \u2260 0)",
+      "after": "(hn : q = 0)",
+      "exit_code": 1,
+      "interpretation": "type mismatch"
+    }
+  }
+}

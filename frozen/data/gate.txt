@@ -1,0 +1,7 @@
+R (W + Y) = (U + V) R0 using direct sums. All four maps symplectic. Q^2=-I.
+Canonical and rotated-gate relations passed. Alternating wire bases do not match.
+All 19683 balanced Gram entries of the 81 by 81 amplitude gate passed.
+Swapping the shifted row index failed 30618 intertwining entries.
+All 52488 Weyl intertwining entries passed, with scalar phases.
+The 9 basis words are distinct. 9 logical Weyls x 3 columns passed. Unphased code rejected.
+input shifts [0, 0, 0, 2, 1, 0, 2, 1] [0, 2, 0, 0, 1, 0, 0, 1]
